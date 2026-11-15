@@ -1,4 +1,4 @@
-# Phase 2.10 — Advanced Reporting & Operational Intelligence Benchmark Report
+# Phase 2.10 - Advanced Reporting & Operational Intelligence Benchmark Report
 
 **Execution Timestamp:** `2026-11-06T05:46:21Z`  
 **Platform Milestone:** Phase 2.10 (Milestone 2.10 of 2.12)  

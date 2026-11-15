@@ -1,6 +1,6 @@
 # Phase 2.11: Regional & Nationwide Expansion Report
 
-**Milestone:** Phase 2.11 — Regional & Nationwide Expansion  
+**Milestone:** Phase 2.11 - Regional & Nationwide Expansion  
 **Date:** November 6, 2026  
 **Platform:** Lungent (Intelligent Lung Health Assessment & Clinical Decision-Support)  
 **Status:** Completed & Validated  
@@ -73,5 +73,5 @@ Phase 2.11 expands Lungent's technical and operational infrastructure from insti
 ## 5. Next Milestone
 
 - **Current Status:** Phase 2.11 completed and approved.
-- **Next Milestone:** Phase 2.12 — International Expansion.
+- **Next Milestone:** Phase 2.12 - International Expansion.
 

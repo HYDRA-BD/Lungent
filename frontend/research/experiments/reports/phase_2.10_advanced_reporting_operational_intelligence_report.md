@@ -1,7 +1,7 @@
-# Phase 2.10 — Advanced Reporting & Operational Intelligence Research & Benchmarking Report
+# Phase 2.10 - Advanced Reporting & Operational Intelligence Research & Benchmarking Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.10 of 2.12  
 **Date:** November 2026  
 **Status:** Completed & Validated  

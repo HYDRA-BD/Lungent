@@ -1,7 +1,7 @@
-# Phase 2.2 — Experimental AI/ML Model Development Report
+# Phase 2.2 - Experimental AI/ML Model Development Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.2 of 2.12  
 **Status:** Completed & Validated  
 **Date:** November 6, 2026  
@@ -17,7 +17,7 @@ Phase 2.2 systematically developed, benchmarked, and evaluated experimental mach
 Following rigorous clinical epidemiological principles, direct supervised prediction of lung cancer diagnosis was **formally rejected** due to the absence of an incidence label in the BRFSS core instrument and severe survivorship bias in the optional cancer module ($n = 451$ survivors, $0.10\%$). Two scientifically sound, clinically valuable prediction tasks were developed:
 
 1. **EXP-01: COPD Phenotype Prediction (`CHCCOPD3`)**
-   - **Clinical Rationale:** COPD is an established independent causal multiplier for lung cancer (OR 2.0–3.5). Identifying high-risk respiratory phenotypes informs pre-screening risk stratification.
+   - **Clinical Rationale:** COPD is an established independent causal multiplier for lung cancer (OR 2. - .5). Identifying high-risk respiratory phenotypes informs pre-screening risk stratification.
    - **Evaluated Models:** Logistic Regression Baseline, Decision Tree, Random Forest, HistGradientBoosting.
    - **Selected Model:** **Logistic Regression Baseline** achieved **ROC-AUC = 0.8614** (5-Fold CV Mean: $0.8695 \pm 0.0040$), **PR-AUC = 0.4324**, **Sensitivity = 0.7712**, **Specificity = 0.8020**, with high clinical explainability and low inference latency ($11.1\text{s}$ training time).
    

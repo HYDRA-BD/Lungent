@@ -1,8 +1,8 @@
 # Behavioral Risk Factor Surveillance System (BRFSS) Research Workspace
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
-**Milestone:** 2.1 — BRFSS Research & Data Analysis  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
+**Milestone:** 2.1 - BRFSS Research & Data Analysis  
 **Environment:** Python 3.11 Virtual Environment (`research/brfss/venv`)  
 
 ---

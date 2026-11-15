@@ -48,8 +48,8 @@ Phase 2.12 establishes the multi-country configuration framework, clinical guide
 
 ### F. 12-Step Phased International Rollout Readiness
 - **Total Phased Rollout Milestones:** 12
-- **Bangladesh Operational Status:** 12 of 12 steps (100.0%) — AUTHORIZED
-- **Malaysia Synthetic Example Status:** 4 of 12 steps (33.3%) — BLOCKED (Pending Clinical & Legal Approvals)
+- **Bangladesh Operational Status:** 12 of 12 steps (100.0%) - AUTHORIZED
+- **Malaysia Synthetic Example Status:** 4 of 12 steps (33.3%) - BLOCKED (Pending Clinical & Legal Approvals)
 - **Premature Deployment Gate:** FULLY ENFORCED
 
 ## 3. Conclusion & International Expansion Readiness

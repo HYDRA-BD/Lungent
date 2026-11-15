@@ -1,7 +1,7 @@
-# Phase 2.6: Advanced Clinical Intelligence — Final Report
+# Phase 2.6: Advanced Clinical Intelligence - Final Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.6 of 2.12  
 **Status:** Completed & Governed  
 **Lead Author:** Clinical Decision-Support Architect & Systems Safety Engineer  
@@ -50,7 +50,7 @@ The engine evaluates patient clinical contexts and surfaces contextual insights 
    - Priority: `urgent`.
    - Invariant: **Unconditional**. Cannot be suppressed by any negative anomaly check or low statistical risk score.
 2. **USPSTF Screening Consideration with Bangladesh Disclosures (`REC_CONSIDER_LDCT`):**
-   - Trigger: Age 50–80 with ≥20 pack-years (or quit within 15 years).
+   - Trigger: Age 5 - 0 with ≥20 pack-years (or quit within 15 years).
    - Grounding: `EVID-USPSTF-2021`.
    - Priority: `standard`.
    - Governance Caveat: Displays disclosure regarding high false-positive rate due to endemic TB/infectious granulomas in Bangladesh, recommending shared decision-making.

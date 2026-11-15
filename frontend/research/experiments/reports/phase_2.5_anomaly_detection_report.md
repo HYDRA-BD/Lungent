@@ -1,7 +1,7 @@
-# Phase 2.5 — Anomaly Detection Report
+# Phase 2.5 - Anomaly Detection Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.5 of 2.12  
 **Status:** Completed & Validated  
 **Date:** November 6, 2026  
@@ -101,7 +101,7 @@ stateDiagram-v2
    - Clinical rationale and detection methodology display.
    - Interactive review workflow: initiate review, select resolution outcome, document notes, dismiss, or escalate.
 3. **[`DataQualityView`](file:///Users/kazi/Projects/Lungent/src/modules/anomaly/components/data-quality-view.tsx):**
-   - Domain-specific quality meters (0–100 score).
+   - Domain-specific quality meters ( - 00 score).
    - Clear indicators for Missing, Invalid, Inconsistent, Stale, and Confirmed records.
 
 ---

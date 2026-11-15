@@ -1,7 +1,7 @@
-# Phase 2.8: Population-Level Intelligence — Final Report
+# Phase 2.8: Population-Level Intelligence - Final Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.8 of 2.12  
 **Status:** Completed & Governed  
 **Lead Author:** Lead Epidemiologist, Healthcare Quantitative Systems Engineer & Privacy Architect  

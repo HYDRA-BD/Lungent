@@ -1,6 +1,6 @@
 # Phase 2.12: International Expansion Report
 
-**Milestone:** Phase 2.12 — International Expansion  
+**Milestone:** Phase 2.12 - International Expansion  
 **Date:** November 6, 2026  
 **Platform:** Lungent (Intelligent Lung Health Assessment & Clinical Decision-Support)  
 **Status:** Completed & Validated  

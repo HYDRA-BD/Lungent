@@ -1,8 +1,8 @@
 # Experimental AI/ML Model Development Workspace
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
-**Milestone:** 2.2 — Experimental AI/ML Model Development  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
+**Milestone:** 2.2 - Experimental AI/ML Model Development  
 
 ---
 

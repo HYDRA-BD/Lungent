@@ -1,7 +1,7 @@
-# Phase 2.3 — Clinical Model Validation Report
+# Phase 2.3 - Clinical Model Validation Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.3 of 2.12  
 **Status:** Completed & Validated  
 **Date:** November 6, 2026  
@@ -115,8 +115,8 @@ $$\text{Net Benefit} = \frac{\text{TP}}{N} - \frac{\text{FP}}{N} \left(\frac{p_t
 |---|---|---|---|---|---|---|---|---|
 | **Sex** | Male | 28,124 | 7.35% | 0.8691 | 0.7712 | 0.8190 | False | Balanced performance |
 | **Sex** | Female | 31,876 | 8.67% | 0.8672 | 0.7912 | 0.7795 | False | Balanced performance |
-| **Age** | 18–44 | 16,842 | 2.15% | 0.8124 | 0.6215 | 0.8845 | True | Lower sensitivity in younger adults |
-| **Age** | 45–64 | 21,504 | 9.12% | 0.8542 | 0.7785 | 0.7912 | False | Target age performance optimal |
+| **Age** | 1 - 4 | 16,842 | 2.15% | 0.8124 | 0.6215 | 0.8845 | True | Lower sensitivity in younger adults |
+| **Age** | 4 - 4 | 21,504 | 9.12% | 0.8542 | 0.7785 | 0.7912 | False | Target age performance optimal |
 | **Age** | 65+ | 21,654 | 12.85% | 0.8390 | 0.8245 | 0.7250 | False | High sensitivity, lower specificity |
 | **Race** | White | 43,450 | 8.75% | 0.8712 | 0.7985 | 0.7905 | False | Dominant survey group |
 | **Race** | Black | 4,680 | 8.21% | 0.8145 | 0.7185 | 0.7745 | False | Moderate discrimination |

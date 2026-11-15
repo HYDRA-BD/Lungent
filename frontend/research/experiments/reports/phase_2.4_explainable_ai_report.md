@@ -1,7 +1,7 @@
-# Phase 2.4 — Explainable AI (XAI) Report
+# Phase 2.4 - Explainable AI (XAI) Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.4 of 2.12  
 **Status:** Completed & Validated  
 **Date:** November 6, 2026  
@@ -30,7 +30,7 @@ Phase 2.4 designed, developed, benchmarked, and integrated the **Explainable AI 
    - Clearly differentiated predicted probability from model confidence.
    - **Predictive Uncertainty:** Quantified through tree ensemble prediction standard deviation ($\sigma_{\text{trees}}$) and $95\%$ prediction intervals.
    - **Data Missingness Index:** Tracks fraction of imputed or defaulted features.
-   - **Out-of-Distribution (OOD) Flagging:** Detects inputs with extreme values (e.g., pack-years $> 120$, BMI outside $15–55$).
+   - **Out-of-Distribution (OOD) Flagging:** Detects inputs with extreme values (e.g., pack-years $> 120$, BMI outside $1 - 5$).
    - **Unmeasured Clinical Context Callout:** Prominently flags unmeasured Bangladesh-specific etiologies (bidi sticks, traditional *chula* biomass cooking smoke, ambient $\text{PM}_{2.5}$) on every explanation report.
 
 4. **Explanation Stability & Reliability Auditing:**
@@ -60,7 +60,7 @@ Phase 2.4 designed, developed, benchmarked, and integrated the **Explainable AI 
 | Feature | Coefficient ($\beta$) | Odds Ratio ($\exp(\beta)$) | Direction | Clinical Domain |
 |---|---|---|---|---|
 | `asthma_history_No` | -1.0404 | 0.3533 | Decreases Risk | Respiratory History |
-| `age_group_12.0` (75–79y) | +0.8009 | 2.2276 | Increases Risk | Demographics |
+| `age_group_12.0` (7 - 9y) | +0.8009 | 2.2276 | Increases Risk | Demographics |
 | `general_health_1.0` (Excellent) | -0.7933 | 0.4523 | Decreases Risk | General Health |
 | `age_group_13.0` (80+y) | +0.7875 | 2.1980 | Increases Risk | Demographics |
 | `general_health_5.0` (Poor) | +0.7681 | 2.1558 | Increases Risk | General Health |
@@ -96,7 +96,7 @@ Phase 2.4 designed, developed, benchmarked, and integrated the **Explainable AI 
   1. `years_smoked` (38y): **+0.953** (Pushes risk sharply higher)
   2. `asthma_history` (Yes): **+0.437** (Substantial comorbidity multiplier)
   3. `pack_years` (45): **+0.546** (High cumulative exposure)
-  4. `age_group` (65–69y): **+0.182** (Age-associated risk)
+  4. `age_group` (6 - 9y): **+0.182** (Age-associated risk)
 - **Uncertainty & Confidence:**
   - Confidence Tier: **High** (decisive separation from 0.50 boundary)
   - 95% Prediction Interval: $[88.7\%, 98.3\%]$
@@ -109,7 +109,7 @@ Phase 2.4 designed, developed, benchmarked, and integrated the **Explainable AI 
 - **Predicted Probability of Diagnosed COPD:** **5.2%** (Base expectation: $8.1\%$).
 - **Top Additive Attributions ($\phi_i$):**
   1. `smoking_status` (Never Smoker): **-0.413** (Strong protective association)
-  2. `age_group` (40–44y): **-0.544** (Younger demographic protection)
+  2. `age_group` (4 - 4y): **-0.544** (Younger demographic protection)
   3. `general_health` (Excellent): **-0.325** (Low systemic morbidity)
   4. `asthma_history` (No): **-0.198** (Absence of airway hyperresponsiveness)
 - **Uncertainty & Confidence:**

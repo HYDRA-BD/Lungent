@@ -1,7 +1,7 @@
-# Phase 2.7: Advanced Environmental Intelligence — Final Report
+# Phase 2.7: Advanced Environmental Intelligence - Final Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
 **Milestone:** 2.7 of 2.12  
 **Status:** Completed & Governed  
 **Lead Author:** Lead Environmental Systems Architect & Healthcare Quantitative Systems Engineer  
@@ -16,7 +16,7 @@ Phase 2.7 establishes an auditable, multi-scale **Advanced Environmental Intelli
 ### Core Architectural Pillars:
 1. **Multi-Provider Architecture & Pluggable Registry:** Integrates Open-Meteo (Copernicus CAMS & US NOAA model), U.S. Embassy Dhaka Reference Ground Station (direct in-situ Met One Instruments BAM-1020 beta attenuation monitor), Copernicus Satellite Reanalysis (ERA5 / EAC4 multi-year reanalysis), and Bangladesh Department of Environment (DoE) Clean Air and Sustainable Environment (CASE) CAMS municipal network.
 2. **Historical Exposure Analysis & Seasonality:** Multi-scale historical analytics across daily, monthly, seasonal, and annual aggregations. Faithfully reflects Bangladesh's unique meteorological dynamics (winter dry thermal inversion peak versus monsoon atmospheric washout). Rejects zero-pollution substitution for missing data.
-3. **Long-Term Environmental Trend Analysis:** Longitudinal 5-year time series (2021–2026) evaluated via Ordinary Least Squares and Theil-Sen regression with seasonal decomposition, trend slopes, and amplitude tracking.
+3. **Long-Term Environmental Trend Analysis:** Longitudinal 5-year time series (202 - 026) evaluated via Ordinary Least Squares and Theil-Sen regression with seasonal decomposition, trend slopes, and amplitude tracking.
 4. **Geographic Environmental Modeling & Spatial Interpolation:** Inverse Distance Weighting (IDW, $p=2.0$) with explicit spatial uncertainty margins ($\pm\mu\text{g/m}^3$) scaling with distance to nearest ground monitor. Curates national environmental hotspots across Bangladesh divisions (Dhaka, Narayanganj, Gazipur, Chattogram, Rajshahi, Khulna, Sylhet).
 5. **Patient Residential History Linkage:** Where patient consent exists, translates recorded residential history and duration into cumulative ambient PM2.5-years proxy estimates, coupled with indoor traditional chula cooking and occupational dust years.
 6. **Strict Non-Negotiable Clinical Invariants:** Macro-environmental observations represent geographic context; they do **NOT** quantify an individual's personal biological dose, diagnose malignancy, alter clinical risk classification, or suppress urgent symptom triage.
@@ -29,7 +29,7 @@ Phase 2.7 establishes an auditable, multi-scale **Advanced Environmental Intelli
 |:---|:---|:---|:---:|:---|
 | `open-meteo` | Open-Meteo Air Quality (Atmospheric Model) | ECMWF CAMS 11km Grid & US NOAA GFS | Standard | Global (All 64 BD Districts) |
 | `us-embassy-dhaka` | U.S. Embassy Ground Station (Direct Ground Monitor) | Met One Instruments BAM-1020 (US EPA FEM EQPM-0798-122) | Gold Standard | Dhaka Metropolitan (Madani Ave) |
-| `copernicus-cams-reanalysis` | Copernicus Atmosphere Reanalysis (Satellite Reanalysis) | Multi-Satellite AOD (MODIS, Sentinel-5P, VIIRS) Assimilation | Certified | Bangladesh Multi-Year Reanalysis (2021–2026) |
+| `copernicus-cams-reanalysis` | Copernicus Atmosphere Reanalysis (Satellite Reanalysis) | Multi-Satellite AOD (MODIS, Sentinel-5P, VIIRS) Assimilation | Certified | Bangladesh Multi-Year Reanalysis (202 - 026) |
 | `bangladesh-doe-case` | Bangladesh DoE CASE Network (Governmental Reference) | Municipal Fixed CAMS Continuous Analyzers | Certified | National Network (Divisional Capitals) |
 
 ### Failover Chaining & Discordance Detection:
@@ -44,9 +44,9 @@ Atmospheric particulate pollution in Bangladesh follows extreme seasonal variati
 
 | Climatic Season | Calendar Months | Typical Regional PM2.5 | Atmospheric Characteristic | Washout / Inversion Factor |
 |:---|:---:|:---:|:---|:---:|
-| **Winter Dry Season** | November – February | 138 – 195 µg/m³ | Thermal temperature inversion traps brick kiln and diesel emissions | **1.85× baseline** |
-| **Pre-Monsoon Season** | March – May | 75 – 95 µg/m³ | High temperatures, dust resuspension, Kalbaishakhi storms | **1.10× baseline** |
-| **Monsoon Season** | June – October | 24 – 38 µg/m³ | Torrential southwest monsoon rainfall causes atmospheric particulate scavenging | **0.38× baseline** |
+| **Winter Dry Season** | November - February | 138 - 195 µg/m³ | Thermal temperature inversion traps brick kiln and diesel emissions | **1.85× baseline** |
+| **Pre-Monsoon Season** | March - May | 75 - 95 µg/m³ | High temperatures, dust resuspension, Kalbaishakhi storms | **1.10× baseline** |
+| **Monsoon Season** | June - October | 24 - 38 µg/m³ | Torrential southwest monsoon rainfall causes atmospheric particulate scavenging | **0.38× baseline** |
 
 - **Seasonal Amplitude:** $\Delta \approx 110.2\,\mu\text{g/m}^3$ between winter peak and monsoon trough.
 - **Completeness Guardrail:** 5-year observation windows achieve $96.5\%$ valid observation coverage; missing hours are transparently documented and never zero-filled.

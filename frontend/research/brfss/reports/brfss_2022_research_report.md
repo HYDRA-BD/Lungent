@@ -1,8 +1,8 @@
 # Comprehensive BRFSS 2022 Research & Statistical Analysis Report
 
-**Project:** Lungent — Intelligent Lung Health Assessment  
-**Phase:** 2 — Advanced Intelligence & Expansion  
-**Milestone:** 2.1 — BRFSS Research & Data Analysis  
+**Project:** Lungent - Intelligent Lung Health Assessment  
+**Phase:** 2 - Advanced Intelligence & Expansion  
+**Milestone:** 2.1 - BRFSS Research & Data Analysis  
 **Analytic Dataset:** CDC Behavioral Risk Factor Surveillance System (BRFSS) 2022 Annual Public Use File  
 **Author:** Lead Epidemiologist & Quantitative Healthcare ML Researcher  
 **Status:** Completed  
@@ -43,7 +43,7 @@ This research study conducts an in-depth exploratory analysis, variable inventor
 | :--- | :--- |
 | **Official Name** | Behavioral Risk Factor Surveillance System (BRFSS) 2022 Public Use Data File |
 | **Publishing Organization** | Centers for Disease Control and Prevention (CDC), NCCDPHP |
-| **Survey Year** | 2022 (Data collected January 2022 – January 2023; Released October 2023) |
+| **Survey Year** | 2022 (Data collected January 2022 - January 2023; Released October 2023) |
 | **Primary Archive** | `LLCP2022XPT.zip` (SHA-256: `b6319c949b7289f8020fc903c3c2d38fe7e0b28ad703dcd81547f5cd0c0dcfeb`) |
 | **Extracted File** | `LLCP2022.XPT` (SAS Transport V5 Format; SHA-256: `a65fc471134c04c136294055a9b0d2b1ecd1dec54b7675d1b8408a784e6e8ba4`) |
 | **File Size** | 1,160,060,640 bytes (1,106.32 MB uncompressed; 80.69 MB compressed) |
@@ -183,9 +183,9 @@ $$\operatorname{logit}(P(\text{COPD})) = \beta_0 + \beta_1 \left(\frac{\text{Pac
 
 | Covariate | Adjusted Odds Ratio (aOR) | 95% Confidence Interval | $z$-statistic | $p$-value |
 | :--- | :--- | :--- | :--- | :--- |
-| **Pack-Years (per 10 years)** | **1.336** | **1.336 – 1.337** | 214.2 | $< 0.0001$ |
-| **Age Category (per 5y bracket)** | **1.130** | **1.130 – 1.131** | 105.8 | $< 0.0001$ |
-| **Biological Sex (Female vs Male)** | **1.729** | **1.727 – 1.732** | 188.5 | $< 0.0001$ |
+| **Pack-Years (per 10 years)** | **1.336** | **1.336 - 1.337** | 214.2 | $< 0.0001$ |
+| **Age Category (per 5y bracket)** | **1.130** | **1.130 - 1.131** | 105.8 | $< 0.0001$ |
+| **Biological Sex (Female vs Male)** | **1.729** | **1.727 - 1.732** | 188.5 | $< 0.0001$ |
 
 *Interpretation:* Each 10-pack-year increment in tobacco consumption increases the odds of diagnosed COPD by **33.6%**, independent of age and sex.
 
@@ -240,5 +240,5 @@ The statistical findings yield four formal, testable hypotheses for subsequent r
 1. Centers for Disease Control and Prevention (CDC). *2022 Behavioral Risk Factor Surveillance System Questionnaire*. Atlanta, GA: US Department of Health and Human Services, CDC; 2022.
 2. Centers for Disease Control and Prevention (CDC). *BRFSS 2022 Survey Data Codebook (`codebook22_llcp-v2-508`)*. Atlanta, GA: CDC; 2023.
 3. Centers for Disease Control and Prevention (CDC). *Overview of the 2022 BRFSS (`Overview_2022-508.pdf`)*. Atlanta, GA: CDC; 2023.
-4. US Preventive Services Task Force (USPSTF). Screening for Lung Cancer: US Preventive Services Task Force Recommendation Statement. *JAMA*. 2021;325(10):962–970.
+4. US Preventive Services Task Force (USPSTF). Screening for Lung Cancer: US Preventive Services Task Force Recommendation Statement. *JAMA*. 2021;325(10):96 - 70.
 

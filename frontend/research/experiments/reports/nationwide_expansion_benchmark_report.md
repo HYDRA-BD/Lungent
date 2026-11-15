@@ -47,7 +47,7 @@ Phase 2.11 establishes the operational, architectural, and governance infrastruc
 ### E. Phased Rollout Management & Deployment Gating
 - **Phased Rollout Milestones:** 5 of 8 completed (62.5%)
 - **Current Operational Phase:** Controlled Regional Expansion Active (5 of 8 Completed)
-- **Current Nationwide Rollout Authorization:** BLOCKED (Pending Milestones 6–8)
+- **Current Nationwide Rollout Authorization:** BLOCKED (Pending Milestones  - )
 - **Prerequisite Enforcement:** Fully Enforced
 
 ## 3. Conclusion & Expansion Readiness
