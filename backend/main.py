@@ -82,6 +82,8 @@ def search_guidelines(query, k=3):
 
 
 from aqi_cache import _load_cache, get_state_aqi
+from clinical_graph_rag import query_clinical_graph
+from lakehouse import get_lakehouse_summary, record_assessment_telemetry
 from report_generator import generate_clinical_report
 from auth import (
     create_token, create_user, decode_token, get_user_by_email,
@@ -234,6 +236,9 @@ ALLOWED_ORIGINS = [
     "http://127.0.0.1:8000",
     "http://localhost:7860",
     "http://127.0.0.1:7860",
+    "https://lungent.vercel.app",
+    "https://lungent-webapp.vercel.app",
+    "https://lungcancernetaicongrerss.vercel.app",
 ]
 
 env_cors = os.environ.get("CORS_ORIGINS", "")
@@ -617,6 +622,8 @@ def health_detailed():
         "aqi_states_count": len(_aqi_cache.get("states", {})),
         "rag_available": rag_ok,
         "rag_disabled": _DISABLE_RAG,
+        "graph_rag": "embedded-property-graph",
+        "lakehouse": "lungent-zero-phi-lakehouse",
         "ollama": {
             "url": OLLAMA_URL,
             "model": OLLAMA_MODEL,
@@ -721,6 +728,13 @@ def predict(patient: PatientInput, request: Request):
         result = get_prediction(patient_dict)
         if "risk_score" in result and isinstance(result["risk_score"], (int, float)):
             result["risk_score"] = round(float(result["risk_score"]), 4)
+        record_assessment_telemetry(
+            age=patient.age,
+            state=patient.state,
+            aqi_category=cat,
+            tier=result.get("tier", "REVIEW"),
+            equity_guard_triggered=result.get("equity_guard_triggered", False),
+        )
     except Exception as e:
         logger.exception("Prediction calculation error: %s", e)
         raise HTTPException(
@@ -783,13 +797,42 @@ def _run_analyze(patient: PatientInput, request: Request, include_summary: Optio
     if include_summary:
         summary_text = _generate_clinical_summary(patient_dict, tier, recommendation, aqi)
 
+    graph_context = query_clinical_graph(patient_dict, tier)
+    record_assessment_telemetry(
+        age=patient.age,
+        state=patient.state,
+        aqi_category=cat,
+        tier=tier,
+        equity_guard_triggered=prediction.get("equity_guard_triggered", False),
+    )
+
     return {
         "prediction": prediction,
         "guidelines": guidelines_list,
+        "graph_rag": graph_context,
         "summary": summary_text,
         "aqi": {"aqi_5yr": aqi, "pm25_5yr": pm25, "aqi_category": cat},
         "patient": patient_dict,
     }
+
+
+@app.post("/api/graph-rag")
+def graph_rag(patient: PatientInput, request: Request):
+    """Multi-hop Clinical Knowledge Graph & Graph RAG traversal endpoint."""
+    enforce_rate_limit(request, limit=60, window_seconds=60)
+    patient_dict = _build_patient_dict(patient)
+    aqi, pm25, cat = _get_aqi_for_state(patient.state)
+    patient_dict["aqi_5yr"] = aqi
+    patient_dict["pm25_5yr"] = pm25
+    pred = get_prediction(patient_dict)
+    return query_clinical_graph(patient_dict, pred.get("tier", "REVIEW"))
+
+
+@app.get("/api/lakehouse/summary")
+def lakehouse_summary(request: Request):
+    """Returns de-identified zero-PHI Lakehouse analytics across state partitions."""
+    enforce_rate_limit(request, limit=60, window_seconds=60)
+    return get_lakehouse_summary()
 
 
 @app.post("/api/analyze")

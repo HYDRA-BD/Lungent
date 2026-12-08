@@ -35,8 +35,39 @@ except Exception as _e:
     RAG_OK = False
     _RAG_ERR = str(_e)
 
-# Initialize MCP Server instance with minimal permissions
+try:
+    from clinical_graph_rag import query_clinical_graph
+    GRAPH_RAG_OK = True
+except Exception as _e:
+    GRAPH_RAG_OK = False
+
+try:
+    from lakehouse import get_lakehouse_summary
+    LAKEHOUSE_OK = True
+except Exception as _e:
+    LAKEHOUSE_OK = False
+
+try:
+    from aqi_cache import _load_cache, get_state_aqi
+    AQI_OK = True
+except Exception as _e:
+    AQI_OK = False
+
+# Initialize unified MCP server + 5 modular domain-scoped MCP servers
 mcp = MCPServer("LungCancer.NET-Clinical-Server")
+risk_mcp = MCPServer("Lungent-Risk-Stratification-MCP")
+graph_rag_mcp = MCPServer("Lungent-GraphRAG-Knowledge-MCP")
+aqi_mcp = MCPServer("Lungent-Environmental-AQI-MCP")
+equity_mcp = MCPServer("Lungent-Equity-Governance-MCP")
+lakehouse_mcp = MCPServer("Lungent-Lakehouse-Analytics-MCP")
+
+MCP_SERVERS_BUILT = [
+    risk_mcp,
+    graph_rag_mcp,
+    aqi_mcp,
+    equity_mcp,
+    lakehouse_mcp,
+]
 
 
 # ────────────────────────── Security Helpers ──────────────────────────
@@ -190,6 +221,79 @@ def get_clinical_summary(
         f"patient into the '{clean_tier}' classification band. Recommended clinical next step: {clean_rec}"
     )
     return {"clinical_summary": narrative}
+
+
+@mcp.tool()
+@graph_rag_mcp.tool()
+def query_clinical_knowledge_graph(
+    age: int,
+    pack_years: float,
+    resp_burden: bool,
+    chronic_burden: bool,
+    aqi_5yr: float = 42.0,
+    low_access: bool = False,
+    tier: str = "REVIEW",
+) -> Dict[str, Any]:
+    """Traverses the clinical Knowledge Graph (Graph RAG) to link risk factors to USPSTF guidelines and actions."""
+    if not GRAPH_RAG_OK:
+        return {"error": "Clinical Knowledge Graph unavailable"}
+    payload = {
+        "age": int(_clamp(age, 18, 120)),
+        "pack_years": _clamp(pack_years, 0.0, 200.0),
+        "resp_burden": bool(resp_burden),
+        "chronic_burden": bool(chronic_burden),
+        "aqi_5yr": _clamp(aqi_5yr, 0.0, 500.0),
+        "low_access": bool(low_access),
+    }
+    return query_clinical_graph(payload, _sanitize_query(tier, 20).upper())
+
+
+@mcp.tool()
+@aqi_mcp.tool()
+def get_regional_aqi_exposure(state: str) -> Dict[str, Any]:
+    """Queries 5-year longitudinal ambient AQI and PM2.5 exposure metrics for a US state."""
+    if not AQI_OK:
+        return {"error": "AQI cache unavailable"}
+    clean_state = _sanitize_query(state, max_len=50)
+    cache = _load_cache()
+    data = get_state_aqi(cache, clean_state)
+    if not data:
+        return {"state": clean_state, "found": False}
+    return {"state": clean_state, "found": True, **data}
+
+
+@mcp.tool()
+@equity_mcp.tool()
+def audit_subgroup_equity_guard(
+    age: int,
+    bmi: float,
+    pack_years: float,
+    low_access: bool = True,
+) -> Dict[str, Any]:
+    """Audits whether the >=85% subgroup sensitivity floor and 1.5x low-access multiplier trigger."""
+    if not PREDICTOR_OK:
+        return {"error": "Predictor unavailable"}
+    res = get_prediction({
+        "age": int(_clamp(age, 18, 120)),
+        "bmi": _clamp(bmi, 10.0, 80.0),
+        "pack_years": _clamp(pack_years, 0.0, 200.0),
+        "low_access": bool(low_access),
+    })
+    return {
+        "tier": res["tier"],
+        "equity_guard_triggered": res["equity_guard_triggered"],
+        "uncertainty_high": res["uncertainty_high"],
+        "uncertainty_score": res["uncertainty_score"],
+    }
+
+
+@mcp.tool()
+@lakehouse_mcp.tool()
+def query_deidentified_lakehouse_metrics() -> Dict[str, Any]:
+    """Queries zero-PHI aggregated screening telemetry from the Delta-style Lakehouse."""
+    if not LAKEHOUSE_OK:
+        return {"error": "Lakehouse unavailable"}
+    return get_lakehouse_summary()
 
 
 # ────────────────────────────── Entrypoint ──────────────────────────────
