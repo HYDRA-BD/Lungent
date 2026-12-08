@@ -128,7 +128,7 @@ export class ConnectivityMonitor {
 
     try {
       // Use lightweight probe with cache-busting timestamp
-      const res = await fetch(`/api/health?_t=${Date.now()}`, {
+      let res = await fetch(`/api/health?_t=${Date.now()}`, {
         method: 'HEAD',
         cache: 'no-store',
         signal: controller.signal,
@@ -137,6 +137,15 @@ export class ConnectivityMonitor {
           Pragma: 'no-cache',
         },
       })
+
+      // If /api/health returns 404 on a specific deployment, fall back to root HEAD probe
+      if (res.status === 404) {
+        res = await fetch(`/?_t=${Date.now()}`, {
+          method: 'HEAD',
+          cache: 'no-store',
+          signal: controller.signal,
+        })
+      }
 
       clearTimeout(timeoutId)
       const latencyMs = Date.now() - start
