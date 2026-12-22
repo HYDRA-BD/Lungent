@@ -43,6 +43,12 @@ backend/.venv/
 backend/artifacts/users.db
 backend/artifacts/.jwt_secret
 
+# Serialized ML model artifacts (keep out of Git; mount from private storage if needed)
+*.pkl
+*.pickle
+*.joblib
+backend/artifacts/base_fold_models/
+
 # Environment Variables
 .env
 .env.*

@@ -94,12 +94,11 @@ class ClinicalPredictor:
         self.t_out = float(self.policy.get("t_out", DEFAULT_POLICY["t_out"]))
         self.t_in = float(self.policy.get("t_in", DEFAULT_POLICY["t_in"]))
         self.unc_cutoff = float(self.policy.get("unc_cutoff", DEFAULT_POLICY["unc_cutoff"]))
-        self.meta_model_data: Any = None
         self._is_loaded = False
 
     def load_models(self) -> bool:
         """
-        Loads models, calibrators, and reference matrices into memory globally once.
+        Loads calibrated policy and SHAP reference matrices into memory globally once.
         Warms up inference pipeline using float32 arrays (optimized for Apple Silicon NEON & low RAM).
         """
         self.policy = load_policy()
@@ -107,25 +106,6 @@ class ClinicalPredictor:
         self.t_out = float(self.policy.get("t_out", DEFAULT_POLICY["t_out"]))
         self.t_in = float(self.policy.get("t_in", DEFAULT_POLICY["t_in"]))
         self.unc_cutoff = float(self.policy.get("unc_cutoff", DEFAULT_POLICY["unc_cutoff"]))
-
-        meta_path = BASE_DIR / "artifacts" / "meta_model.pkl"
-        if meta_path.exists():
-            try:
-                import joblib
-                self.meta_model_data = joblib.load(meta_path)
-                logger.info("Loaded meta_model.pkl (single best meta-model) into memory.")
-            except Exception as e:
-                logger.warning(f"Failed to load meta_model.pkl: {e}")
-
-        # In Render Free Tier (512MB RAM cap), load ONLY the single best-performing calibrated model
-        single_xgb_path = BASE_DIR / "artifacts" / "xgb_balanced_cal.pkl"
-        if single_xgb_path.exists():
-            try:
-                import joblib
-                self.best_model = joblib.load(single_xgb_path)
-                logger.info("Loaded single best-performing model (xgb_balanced_cal.pkl) into memory.")
-            except Exception as e:
-                logger.warning(f"Failed to load single xgb model: {e}")
 
         # Pre-warm inference pipeline with float32 array structures
         dummy = {

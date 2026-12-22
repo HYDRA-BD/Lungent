@@ -11,4 +11,10 @@ venv/
 .dockerignore
 *.log
 .pytest_cache
+*.pkl
+*.pickle
+*.joblib
+artifacts/base_fold_models/
+artifacts/users.db
+artifacts/.jwt_secret
 
