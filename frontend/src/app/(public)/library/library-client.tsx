@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+import '@/modules/research/components/research.css'
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import {
@@ -74,7 +76,7 @@ export function LibraryClient() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-background selection:bg-primary/20">
+    <div className="relative flex min-h-screen flex-col xp-shell selection:bg-primary/20">
       {/* Ambient Respiration & Floating Glow (Pulmonary AI Aesthetic) */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[680px] pointer-events-none overflow-hidden -z-10">
         <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
@@ -89,7 +91,7 @@ export function LibraryClient() {
       <main className="flex-1 space-y-16 sm:space-y-24 py-12 sm:py-20">
         {/* Page Hero with Staggered Entrance */}
         <SectionContainer size="lg">
-          <div className="text-center space-y-6 max-w-3xl mx-auto">
+          <div className="xp-page-hero text-center space-y-6 max-w-3xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -121,6 +123,14 @@ export function LibraryClient() {
               {dict.library.subtitle}
             </motion.p>
           </div>
+        </SectionContainer>
+
+        {/* Library sections: patient guides (this page) and the research literature */}
+        <SectionContainer size="lg">
+          <nav aria-label="Library sections" className="rl-tabs mx-auto w-fit">
+            <Link href="/library" aria-current="page">Health guides</Link>
+            <Link href="/library/research">Research literature</Link>
+          </nav>
         </SectionContainer>
 
         {/* Search & Filter Toolbar */}
