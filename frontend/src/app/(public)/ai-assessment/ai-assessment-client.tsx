@@ -106,26 +106,57 @@ const TIER_CONFIG = {
   },
 }
 
+// Calibrated population-level policy thresholds from backend/artifacts/policy.json
+const POLICY_T_OUT = 0.0002369308211426204 // ~0.024% (Low -> Moderate boundary)
+const POLICY_T_IN = 0.006264793051605955   // ~0.626% (Moderate -> High boundary)
+const HIGH_RISK_REF = 0.014                // 1.4% raw -> 50.0% display index
+const HIGH_RISK_K = 2.5 * (HIGH_RISK_REF - POLICY_T_IN) // Michaelis-Menten half-saturation constant
+
+/**
+ * Monotonic piecewise nonlinear mapping from calibrated absolute probability (0..1)
+ * to a 0–100 UI display risk index:
+ *   - Low Risk      (0% .. t_out)     ->  0% .. 20%  (linear)
+ *   - Moderate Risk (t_out .. t_in)   -> 20% .. 30%  (log-scaled)
+ *   - High Risk     (t_in .. 100%)    -> 30% .. <100% (saturating; 1.4% raw = 50.0%)
+ */
+function toDisplayRiskPercent(rawScore: number): number {
+  const s = Math.min(1, Math.max(0, rawScore))
+  if (s <= 0) return 0
+  if (s < POLICY_T_OUT) {
+    return (s / POLICY_T_OUT) * 20
+  }
+  if (s < POLICY_T_IN) {
+    const t = (Math.log(s) - Math.log(POLICY_T_OUT)) / (Math.log(POLICY_T_IN) - Math.log(POLICY_T_OUT))
+    return 20 + t * 10
+  }
+  const x = s - POLICY_T_IN
+  return Math.min(99.9, 30 + 70 * (x / (x + HIGH_RISK_K)))
+}
+
 function RiskGauge({ score, tier }: { score: number; tier: string }) {
-  const pct = Math.min(100, Math.max(0, score * 100))
+  const displayPct = toDisplayRiskPercent(score)
+  const rawPct = Math.min(100, Math.max(0, score * 100))
   const cfg = TIER_CONFIG[tier as keyof typeof TIER_CONFIG] ?? TIER_CONFIG['REVIEW']
   return (
     <div className="space-y-2">
       <div className="flex items-end justify-between gap-3 text-xs text-muted-foreground">
         <span>Estimated Pulmonary Risk Score</span>
-        <span className={`font-extrabold text-4xl leading-none tabular-nums [font-stretch:80%] ${cfg.color}`}>{(score * 100).toFixed(1)}%</span>
+        <span className={`font-extrabold text-4xl leading-none tabular-nums [font-stretch:80%] ${cfg.color}`}>{displayPct.toFixed(1)}%</span>
       </div>
       <div className="h-3 w-full rounded-full bg-muted overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-1000 ${cfg.barColor}`}
-          style={{ width: `${pct}%` }}
+          style={{ width: `${displayPct}%` }}
         />
       </div>
       <div className="flex justify-between text-[11px] text-muted-foreground font-medium">
-        <span>Low Risk</span>
-        <span>Moderate Risk</span>
-        <span>High Risk</span>
+        <span>Low Risk (0–20%)</span>
+        <span>Moderate Risk (20–30%)</span>
+        <span>High Risk (30–100%)</span>
       </div>
+      <p className="text-[11px] text-muted-foreground/80 text-right">
+        Scaled display index (raw calibrated model probability: {rawPct < 0.1 ? rawPct.toFixed(3) : rawPct.toFixed(1)}%)
+      </p>
     </div>
   )
 }
