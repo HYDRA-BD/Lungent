@@ -172,6 +172,7 @@ export function AIAssessmentClient() {
   const [heightCmInput, setHeightCmInput] = useState<number | string>(172)
   const [heightFeetInput, setHeightFeetInput] = useState<number | string>(5)
   const [heightInchesInput, setHeightInchesInput] = useState<number | string>(8)
+  const [cigarettesPerDay, setCigarettesPerDay] = useState<number>(20)
 
   // Tooltip state for Comorbidities helper guide
   const [showHelpGuide, setShowHelpGuide] = useState(false)
@@ -249,12 +250,17 @@ export function AIAssessmentClient() {
     return Math.round(rawBmi * 10) / 10
   }, [currentWeightKg, currentHeightM])
 
-  // Real-Time Dynamic Pack-Years: Pack-Years = Packs per day * Years smoked
+  // Internal conversion: 20 cigarettes = 1 pack
+  const calculatedPacksPerDay = useMemo(() => {
+    const cigs = Math.max(0, cigarettesPerDay || 0)
+    return Math.round((cigs / 20) * 100) / 100
+  }, [cigarettesPerDay])
+
+  // Real-Time Dynamic Pack-Years: Pack-Years = (Cigarettes per day / 20) * Years smoked
   const calculatedPackYears = useMemo(() => {
-    const ppd = Math.max(0, form.packsPerDay || 0)
     const yrs = Math.max(0, form.yearsSmoked || 0)
-    return Math.round(ppd * yrs * 10) / 10
-  }, [form.packsPerDay, form.yearsSmoked])
+    return Math.round(calculatedPacksPerDay * yrs * 10) / 10
+  }, [calculatedPacksPerDay, form.yearsSmoked])
 
   // Synchronize dynamic calculations into form state
   useEffect(() => {
@@ -265,6 +271,7 @@ export function AIAssessmentClient() {
         prev.weightKg === newWeightKg &&
         prev.heightCm === newHeightCm &&
         prev.bmi === calculatedBmi &&
+        prev.packsPerDay === calculatedPacksPerDay &&
         prev.packYears === calculatedPackYears
       ) {
         return prev
@@ -274,10 +281,11 @@ export function AIAssessmentClient() {
         weightKg: newWeightKg,
         heightCm: newHeightCm,
         bmi: calculatedBmi,
+        packsPerDay: calculatedPacksPerDay,
         packYears: calculatedPackYears,
       }
     })
-  }, [currentWeightKg, currentHeightM, calculatedBmi, calculatedPackYears])
+  }, [currentWeightKg, currentHeightM, calculatedBmi, calculatedPacksPerDay, calculatedPackYears])
 
   // Unit switch handlers with instant value conversion
   function handleWeightUnitChange(newUnit: 'kg' | 'lbs') {
@@ -776,7 +784,7 @@ export function AIAssessmentClient() {
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Smoking History</h2>
                   <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
-                    Cumulative tobacco inhalation, packs per day, and smoking duration.
+                    Cumulative tobacco inhalation, cigarettes per day, and smoking duration.
                   </p>
                 </div>
               </div>
@@ -784,14 +792,14 @@ export function AIAssessmentClient() {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-foreground">Packs per day</label>
+                    <label className="text-sm font-semibold text-foreground">Cigarettes per day</label>
                     <input
                       type="number"
                       min={0}
-                      max={10}
-                      step={0.25}
-                      value={form.packsPerDay}
-                      onChange={e => update('packsPerDay', Math.max(0, +e.target.value))}
+                      max={200}
+                      step={1}
+                      value={cigarettesPerDay}
+                      onChange={e => setCigarettesPerDay(Math.max(0, Math.min(200, +e.target.value)))}
                       className="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-800 bg-background px-3.5 py-2 text-base focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"
                     />
                   </div>
@@ -821,7 +829,7 @@ export function AIAssessmentClient() {
                         </span>
                       </div>
                       <p className="text-xs text-muted-foreground pt-1">
-                        Dynamic formula: ({form.packsPerDay} packs/day) × ({form.yearsSmoked} years) = {calculatedPackYears.toFixed(1)} pack-years
+                        Dynamic formula: ({cigarettesPerDay} cigarettes/day ÷ 20 = {calculatedPacksPerDay} packs/day) × ({form.yearsSmoked} years) = {calculatedPackYears.toFixed(1)} pack-years
                       </p>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -1293,6 +1301,7 @@ export function AIAssessmentClient() {
                           setHeightCmInput(172)
                           setHeightFeetInput(5)
                           setHeightInchesInput(8)
+                          setCigarettesPerDay(20)
                           setForm({
                             age: 55,
                             sex: 1,
