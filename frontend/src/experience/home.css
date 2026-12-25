@@ -46,9 +46,12 @@ main .xp-title { animation: none; font-size: min(6.5vw, 12svh); line-height: 0.9
 :root[data-stage='evidence'] .xp-gauge, :root[data-stage='care'] .xp-gauge { opacity: 0; }
 
 /* ---------- The dive ---------- */
-.xp-descent { position: relative; height: 320vh; }
+.xp-descent { position: relative; height: 620vh; }
 .xp-dive-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: 0 var(--gutter); overflow: clip; }
 .xp-dive-line { grid-area: 1 / 1; max-width: 15ch; text-align: center; opacity: 0; font-size: clamp(2.4rem, 6.8vw, 7rem); line-height: 0.98; font-weight: 700; font-stretch: 85%; letter-spacing: -0.025em; text-wrap: balance; text-shadow: 0 0 30px var(--background), 0 0 70px var(--background); }
+.xp-dive-stat { max-width: 780px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.xp-dive-stat strong { font-size: clamp(3.2rem, 9vw, 8.5rem); line-height: 0.95; font-weight: 800; font-stretch: 82%; letter-spacing: -0.03em; }
+.xp-dive-stat p { max-width: 34ch; font-size: clamp(1.15rem, 2.2vw, 1.85rem); line-height: 1.4; font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em; color: var(--foreground); }
 
 /* ---------- Chapters ---------- */
 .xp-chapter { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 100px var(--gutter); }
