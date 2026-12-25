@@ -1084,31 +1084,6 @@ export function AIAssessmentClient() {
               </button>
             </motion.div>
 
-            {/* About the Pre-Screening Assessment Engine */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.45 }}
-              className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-4 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)]"
-            >
-              <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                  <Info className="size-5" />
-                </div>
-                <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
-                  About the Pre-Screening Assessment Engine
-                </h2>
-              </div>
-              <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
-                <li>• Calibrated gradient-boosted decision ensemble</li>
-                <li>• RAG-based AI assistant to help explain your risk score and guide next steps</li>
-                <li>• Game-theoretic feature attribution (Tree-SHAP) for transparent clinical explainability</li>
-                <li>• Multi-factor clinical risk scoring beyond rigid smoking-only criteria</li>
-                <li>• Aligned with USPSTF 2021 and NCCN preventive screening guidelines</li>
-              </ul>
-            </motion.div>
-
             {/* RESULTS SECTION (OVERHAULED PER TASK 4) */}
             <div ref={resultRef} className="pt-2">
               <AnimatePresence mode="wait">
@@ -1358,6 +1333,31 @@ export function AIAssessmentClient() {
                 )}
               </AnimatePresence>
             </div>
+
+            {/* About the Pre-Screening Assessment Engine */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.45 }}
+              className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-4 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)]"
+            >
+              <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
+                  <Info className="size-5" />
+                </div>
+                <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
+                  About the Pre-Screening Assessment Engine
+                </h2>
+              </div>
+              <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
+                <li>• Calibrated gradient-boosted decision ensemble</li>
+                <li>• RAG-based AI assistant to help explain your risk score and guide next steps</li>
+                <li>• Game-theoretic feature attribution (Tree-SHAP) for transparent clinical explainability</li>
+                <li>• Multi-factor clinical risk scoring beyond rigid smoking-only criteria</li>
+                <li>• Aligned with USPSTF 2021 and NCCN preventive screening guidelines</li>
+              </ul>
+            </motion.div>
 
           </div>
 
