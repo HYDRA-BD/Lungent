@@ -496,10 +496,14 @@ export function AIAssessmentClient() {
     }
   }
 
-  // Sanitized clinical summary with decimal overflow protection
+  // Sanitized clinical summary with decimal overflow protection and plain-language risk tiers
   const cleanClinicalSummary = useMemo(() => {
     if (!result?.summary) return ''
-    return result.summary.replace(/(\d+\.\d{2,})/g, (m) => Number(m).toFixed(1))
+    return result.summary
+      .replace(/(\d+\.\d{2,})/g, (m) => Number(m).toFixed(1))
+      .replace(/'?\bRULE-OUT\b'?/g, "'Low Risk'")
+      .replace(/'?\bREVIEW\b'?/g, "'Moderate Risk'")
+      .replace(/'?\bREFER\b'?/g, "'High Risk'")
   }, [result?.summary])
 
   const advisorContext = useMemo(() => (result && submittedForm ? buildResultContext({ form: submittedForm, prediction: result.prediction }) : null), [submittedForm, result])
