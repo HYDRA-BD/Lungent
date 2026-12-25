@@ -168,35 +168,17 @@ export function AirwayGauge() {
   )
 }
 
-type DiveSlide =
-  | { kind: 'line'; text: string }
-  | { kind: 'stat'; value: string; body: string; color: string }
-
-const DIVE: DiveSlide[] = [
-  { kind: 'line', text: 'Lung cancer stays silent while it matters the most.' },
-  { kind: 'line', text: 'Waiting for pain or shortness of breath.' },
-  { kind: 'line', text: 'Early risk screening turns silence into a clear signal.' },
-  {
-    kind: 'stat',
-    value: '60-70%',
-    body: 'of lung cancers in Bangladesh are diagnosed at advanced Stage III or IV when treatment options are limited.',
-    color: '#ff6b72',
-  },
-  {
-    kind: 'stat',
-    value: '5× Higher',
-    body: 'survival rate when localized pulmonary nodules are detected and evaluated early via low-dose CT screening.',
-    color: '#a5b4fc',
-  },
-  {
-    kind: 'stat',
-    value: 'Multiple',
-    body: 'environmental risk factors: heavy biomass fuel smoke, ambient particulate matter (PM2.5), and tobacco smoking.',
-    color: '#fbbf63',
-  },
+const DIVE = [
+  'Why Early Detection & Risk Awareness Matter',
+  'Lung cancer stays silent while it matters the most.',
+  'Waiting for pain or shortness of breath.',
+  'Early risk screening turns silence into a clear signal.',
+  '60-70% of Bangladesh lung cancers are found at Stage III or IV.',
+  'Early low-dose CT screening brings a 5× higher survival rate.',
+  'Risk comes from smoke, PM2.5 pollution, and biomass fuel.',
 ]
 
-/** Lines and key facts that surface and pass by while the camera travels into the bronchi. */
+/** Lines that surface and pass by while the camera travels into the bronchi. */
 export function DiveStory() {
   const ref = React.useRef<HTMLElement>(null)
   React.useEffect(() => {
@@ -223,16 +205,9 @@ export function DiveStory() {
   return (
     <section ref={ref} className="xp-descent" data-chapter="descent">
       <div className="xp-dive-stage">
-        {DIVE.map((slide) =>
-          slide.kind === 'line' ? (
-            <p key={slide.text} className="xp-dive-line">{slide.text}</p>
-          ) : (
-            <div key={slide.value} className="xp-dive-line xp-dive-stat">
-              <strong style={{ color: slide.color }}>{slide.value}</strong>
-              <p>{slide.body}</p>
-            </div>
-          ),
-        )}
+        {DIVE.map((text) => (
+          <p key={text} className="xp-dive-line">{text}</p>
+        ))}
       </div>
     </section>
   )
