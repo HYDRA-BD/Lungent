@@ -828,9 +828,6 @@ export function AIAssessmentClient() {
                           Read-Only
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground pt-1">
-                        Dynamic formula: ({cigarettesPerDay} cigarettes/day ÷ 20 = {calculatedPacksPerDay} packs/day) × ({form.yearsSmoked} years) = {calculatedPackYears.toFixed(1)} pack-years
-                      </p>
                     </div>
                     <div className="flex items-center gap-2.5">
                       <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${isHighRiskSmoker ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300' : 'bg-teal-50 dark:bg-teal-950/50 border-teal-300 dark:border-teal-800 text-teal-700 dark:text-teal-300'}`}>
