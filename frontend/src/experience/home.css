@@ -46,9 +46,9 @@ main .xp-title { animation: none; font-size: min(6.5vw, 12svh); line-height: 0.9
 :root[data-stage='evidence'] .xp-gauge, :root[data-stage='care'] .xp-gauge { opacity: 0; }
 
 /* ---------- The dive ---------- */
-.xp-descent { position: relative; height: 720vh; }
+.xp-descent { position: relative; height: 820vh; }
 .xp-dive-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: 0 var(--gutter); overflow: clip; }
-.xp-dive-line { grid-area: 1 / 1; max-width: 15ch; text-align: center; opacity: 0; font-size: clamp(2.4rem, 6.8vw, 7rem); line-height: 0.98; font-weight: 700; font-stretch: 85%; letter-spacing: -0.025em; text-wrap: balance; text-shadow: 0 0 30px var(--background), 0 0 70px var(--background); }
+.xp-dive-line { grid-area: 1 / 1; max-width: 15ch; text-align: center; opacity: 0; font-size: clamp(2.4rem, 6.8vw, 7rem); line-height: 0.98; font-weight: 700; font-stretch: 85%; letter-spacing: -0.025em; text-wrap: balance; white-space: pre-line; text-shadow: 0 0 30px var(--background), 0 0 70px var(--background); }
 
 /* ---------- Chapters ---------- */
 .xp-chapter { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 100px var(--gutter); }
@@ -62,6 +62,7 @@ main .xp-title { animation: none; font-size: min(6.5vw, 12svh); line-height: 0.9
 .xp-stat-list { display: grid; max-width: 920px; list-style: none; }
 .xp-stat { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 32px; padding: 20px 0; border-top: 1px solid var(--border); }
 .xp-stat b { font-size: clamp(3.4rem, 7.4vw, 7.6rem); line-height: 0.9; font-weight: 800; font-stretch: 75%; letter-spacing: -0.035em; white-space: nowrap; transition: font-stretch 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s; }
+.xp-stat-text b { font-size: clamp(2.4rem, 5vw, 4.6rem); white-space: normal; }
 .xp-stat:hover b { font-stretch: 92%; }
 .xp-stat:nth-child(1) b { color: #ff6672; }
 .xp-stat:nth-child(2) b { color: var(--primary); }

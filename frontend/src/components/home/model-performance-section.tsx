@@ -488,62 +488,43 @@ export function ModelPerformanceSection() {
           </div>
         </motion.div>
 
-        {/* TASK 6: RESEARCH CONTEXT & BANGLADESH ROADMAP CARD */}
+        {/* TASK 6: RESEARCH CONTEXT & BANGLADESH ROADMAP */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="rounded-3xl border border-primary/30 xp-panel p-6 sm:p-8 shadow-sm space-y-6 mb-10"
+          className="space-y-12 py-12 mb-10"
         >
-          <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-            <div className="size-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-              <Globe2 className="size-5" />
-            </div>
-            <div>
-              <h3 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-                Research Foundation &amp; Bangladesh Transferability Roadmap
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Primary research lineage, training cohort context, and geographic retraining architecture
-              </p>
-            </div>
-          </div>
+          <header className="max-w-[780px]">
+            <h3 className="xp-display">
+              Research Foundation &amp; Bangladesh Transferability Roadmap
+            </h3>
+            <p className="xp-lead">
+              Primary research lineage, training cohort context, and geographic retraining architecture.
+            </p>
+          </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Context 1: Primary Research Core */}
-            <div className="p-4 sm:p-5 rounded-2xl xp-well border border-border/70 space-y-2">
-              <div className="flex items-center gap-2 text-primary font-bold text-sm sm:text-base">
-                <FileText className="size-4.5 shrink-0" />
-                <span>Primary Research Core</span>
-              </div>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <ul className="xp-stat-list max-w-none">
+            <li className="xp-stat xp-stat-text">
+              <b>Research Core</b>
+              <p>
                 The core fundamentals and architecture of Lungent were built during the extensive research work for the CancerDePulmo project. This established a validated, non-imaging tabular risk stratification pipeline.
               </p>
-            </div>
-
-            {/* Context 2: Why USA Data? */}
-            <div className="p-4 sm:p-5 rounded-2xl xp-well border border-border/70 space-y-2">
-              <div className="flex items-center gap-2 text-primary font-bold text-sm sm:text-base">
-                <Activity className="size-4.5 shrink-0" />
-                <span>Why USA Data?</span>
-              </div>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            </li>
+            <li className="xp-stat xp-stat-text">
+              <b>USA Data</b>
+              <p>
                 Our current model is trained on the CDC BRFSS dataset (USA). This is why the environmental exposure features reference longitudinal USA AQI history and EPA air quality parameters.
               </p>
-            </div>
-
-            {/* Context 3: Bangladesh Roadmap */}
-            <div className="p-4 sm:p-5 rounded-2xl xp-well border border-border/70 space-y-2">
-              <div className="flex items-center gap-2 text-success font-bold text-sm sm:text-base">
-                <Globe2 className="size-4.5 shrink-0" />
-                <span>Bangladesh Roadmap</span>
-              </div>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            </li>
+            <li className="xp-stat xp-stat-text">
+              <b>Bangladesh</b>
+              <p>
                 Because Lungent uses an interpretable, non-imaging framework, we can easily swap the training data. As soon as localized datasets for Bangladesh become available, we can retrain the model to use Bangladeshi air quality and demographic data without changing the core platform architecture.
               </p>
-            </div>
-          </div>
+            </li>
+          </ul>
         </motion.div>
 
         {/* Clinical Safety Safeguards */}
@@ -552,48 +533,37 @@ export function ModelPerformanceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="rounded-3xl border border-border xp-panel p-6 sm:p-8 shadow-xs"
+          className="space-y-12 py-12"
         >
-          <div className="flex items-center gap-2.5 mb-5">
-            <div className="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-              <ShieldCheck className="size-4.5" />
-            </div>
-            <h4 className="text-lg sm:text-xl font-bold text-foreground">
+          <header className="max-w-[780px]">
+            <h4 className="xp-display">
               Clinical Context &amp; Algorithmic Safety Rationale
             </h4>
-          </div>
+            <p className="xp-lead">
+              Built to catch high-risk cases early while protecting underserved communities.
+            </p>
+          </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-muted-foreground leading-relaxed">
-            <div className="space-y-2 p-4 rounded-2xl xp-well border border-border/60">
-              <div className="flex items-center gap-2 text-primary font-bold text-base">
-                <CheckCircle2 className="size-4.5 shrink-0" />
-                <span>High Sensitivity (94.4%)</span>
-              </div>
-              <p className="text-xs sm:text-sm">
-                By prioritizing clinical sensitivity, the model safely captures over 94% of confirmed lung cancer cases, ensuring high-risk patients are fast-tracked while minimizing dangerous false negatives.
+          <ul className="xp-stat-list max-w-none">
+            <li className="xp-stat">
+              <b>94.4%</b>
+              <p>
+                High Sensitivity: By prioritizing clinical sensitivity, the model safely captures over 94% of confirmed lung cancer cases, ensuring high-risk patients are fast-tracked while minimizing dangerous false negatives.
               </p>
-            </div>
-
-            <div className="space-y-2 p-4 rounded-2xl xp-well border border-border/60">
-              <div className="flex items-center gap-2 text-primary font-bold text-base">
-                <Target className="size-4.5 shrink-0" />
-                <span>Minimizing False Negatives</span>
-              </div>
-              <p className="text-xs sm:text-sm">
-                Because lung cancer is asymptomatic in early stages and early detection saves lives, we prioritize high recall over simple overall accuracy to prevent missed diagnoses.
+            </li>
+            <li className="xp-stat xp-stat-text">
+              <b>5.6% Miss</b>
+              <p>
+                Minimizing False Negatives: Because lung cancer is asymptomatic in early stages and early detection saves lives, we prioritize high recall over simple overall accuracy to prevent missed diagnoses.
               </p>
-            </div>
-
-            <div className="space-y-2 p-4 rounded-2xl xp-well border border-border/60">
-              <div className="flex items-center gap-2 text-success font-bold text-base">
-                <Scale className="size-4.5 shrink-0" />
-                <span>Equity Safeguards</span>
-              </div>
-              <p className="text-xs sm:text-sm">
-                The system enforces an 85% sensitivity equity floor constraint to prevent algorithmic disparities across rural, lower-income, and historically underserved patient groups.
+            </li>
+            <li className="xp-stat xp-stat-text">
+              <b>85% Floor</b>
+              <p>
+                Equity Safeguards: The system enforces an 85% sensitivity equity floor constraint to prevent algorithmic disparities across rural, lower-income, and historically underserved patient groups.
               </p>
-            </div>
-          </div>
+            </li>
+          </ul>
         </motion.div>
       </SectionContainer>
     </section>

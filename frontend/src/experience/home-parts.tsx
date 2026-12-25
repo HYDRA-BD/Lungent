@@ -173,9 +173,10 @@ const DIVE = [
   'Lung cancer stays silent while it matters the most.',
   'Waiting for pain or shortness of breath.',
   'Early risk screening turns silence into a clear signal.',
-  '60-70% of Bangladesh lung cancers are found at Stage III or IV.',
-  'Early low-dose CT screening brings a 5× higher survival rate.',
-  'Risk comes from smoke, PM2.5 pollution, and biomass fuel.',
+  '60-70% of Bangladesh lung cancers are found at later stages.',
+  'Early low-dose CT screening brings a\n5× higher survival rate.',
+  'Powered by our research engine,\nCancerDePulmo.',
+  '94.4% sensitivity on 433,323\nunseen patients.',
 ]
 
 /** Lines that surface and pass by while the camera travels into the bronchi. */
