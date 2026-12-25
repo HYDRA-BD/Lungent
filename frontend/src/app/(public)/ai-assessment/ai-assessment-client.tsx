@@ -920,7 +920,7 @@ export function AIAssessmentClient() {
                       </div>
                     </div>
                     <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
-                      Respiratory, cardiovascular, metabolic conditions, and health equity access.
+                      Respiratory, cardiovascular, and metabolic conditions.
                     </p>
                   </div>
                 </div>
@@ -940,7 +940,6 @@ export function AIAssessmentClient() {
                   { key: 'angina', title: 'Angina', medName: 'Chest discomfort caused by reduced blood flow' },
                   { key: 'stroke', title: 'Stroke', medName: 'Cerebrovascular Accident' },
                   { key: 'diabetes', title: 'Diabetes', medName: 'Type 1 or Type 2 Diabetes Mellitus' },
-                  { key: 'lowAccess', title: 'Limited Healthcare Access', medName: 'Living in a rural or medically underserved area' },
                 ].map(({ key, title, medName }) => (
                   <label
                     key={key}
@@ -976,7 +975,7 @@ export function AIAssessmentClient() {
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Where You Live</h2>
                   <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
-                    5-year ambient air quality and PM2.5 exposure data.
+                    5-year ambient air quality, PM2.5 exposure, and healthcare access.
                   </p>
                 </div>
               </div>
@@ -996,6 +995,19 @@ export function AIAssessmentClient() {
                     <span>5-year ambient AQI and PM2.5 data integrated from EPA / Open-Meteo cache</span>
                   </p>
                 </div>
+
+                <label className="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all">
+                  <input
+                    type="checkbox"
+                    checked={form.lowAccess}
+                    onChange={e => update('lowAccess', e.target.checked)}
+                    className="rounded-md accent-primary size-5 mt-0.5 shrink-0"
+                  />
+                  <div className="space-y-0.5">
+                    <span className="text-sm sm:text-base font-semibold text-foreground block">Limited Healthcare Access</span>
+                    <span className="text-xs text-muted-foreground block">Living in a rural or medically underserved area</span>
+                  </div>
+                </label>
 
                 <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 space-y-2">
                   <p className="text-sm font-bold text-primary flex items-center gap-2">
