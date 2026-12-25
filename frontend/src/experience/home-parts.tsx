@@ -170,7 +170,7 @@ export function AirwayGauge() {
 
 const DIVE = [
   'Lung cancer stays silent while it matters the most.',
-  'Waiting for pain or shortness of breath waits too long.',
+  'Waiting for pain or shortness of breath.',
   'Early risk screening turns silence into a clear signal.',
 ]
 
