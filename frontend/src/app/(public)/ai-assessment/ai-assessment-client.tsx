@@ -10,6 +10,7 @@ import {
   ArrowUp,
   Brain,
   CheckCircle2,
+  ChevronDown,
   Download,
   FileText,
   HeartPulse,
@@ -207,6 +208,7 @@ export function AIAssessmentClient() {
 
   // Tooltip state for Comorbidities helper guide
   const [showHelpGuide, setShowHelpGuide] = useState(false)
+  const [showEngineInfo, setShowEngineInfo] = useState(false)
 
   const [form, setForm] = useState<FormData>({
     age: 55,
@@ -585,28 +587,50 @@ export function AIAssessmentClient() {
             </div>
           </div>
 
-          {/* About the Pre-Screening Assessment Engine */}
+          {/* About the Pre-Screening Assessment Engine (Collapsible Dropdown) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.14 }}
-            className="max-w-3xl mx-auto xl:mx-0 xl:max-w-[44rem] rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-4 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)] mb-6"
+            className="max-w-3xl mx-auto xl:mx-0 xl:max-w-[44rem] rounded-2xl border border-border bg-card shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)] mb-6 overflow-hidden"
           >
-            <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                <Info className="size-5" />
+            <button
+              type="button"
+              onClick={() => setShowEngineInfo((v) => !v)}
+              aria-expanded={showEngineInfo}
+              className="w-full flex items-center justify-between gap-3 px-5 py-4 sm:px-6 sm:py-5 text-left hover:bg-muted/30 transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="size-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Info className="size-4.5" />
+                </div>
+                <h2 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
+                  About the Pre-Screening Assessment Engine
+                </h2>
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
-                About the Pre-Screening Assessment Engine
-              </h2>
-            </div>
-            <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
-              <li>• Calibrated gradient-boosted decision ensemble</li>
-              <li>• RAG-based AI assistant to help explain your risk score and guide next steps</li>
-              <li>• Game-theoretic feature attribution (Tree-SHAP) for transparent clinical explainability</li>
-              <li>• Multi-factor clinical risk scoring beyond rigid smoking-only criteria</li>
-              <li>• Aligned with USPSTF 2021 and NCCN preventive screening guidelines</li>
-            </ul>
+              <ChevronDown
+                className={`size-5 text-muted-foreground shrink-0 transition-transform duration-200 ${showEngineInfo ? 'rotate-180' : ''}`}
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {showEngineInfo && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="overflow-hidden"
+                >
+                  <ul className="border-t border-slate-100 dark:border-slate-800 px-5 sm:px-6 py-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
+                    <li>• Calibrated gradient-boosted decision ensemble</li>
+                    <li>• RAG-based AI assistant to help explain your risk score and guide next steps</li>
+                    <li>• Game-theoretic feature attribution (Tree-SHAP) for transparent clinical explainability</li>
+                    <li>• Multi-factor clinical risk scoring beyond rigid smoking-only criteria</li>
+                    <li>• Aligned with USPSTF 2021 and NCCN preventive screening guidelines</li>
+                  </ul>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
 
           {/* Warning Banner */}
