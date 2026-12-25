@@ -120,12 +120,6 @@ export function HomeClient() {
     },
   ]
 
-  const stats = [
-    { value: dict.home.stat1Value, label: dict.home.stat1Label },
-    { value: dict.home.stat2Value, label: dict.home.stat2Label },
-    { value: dict.home.stat3Value, label: dict.home.stat3Label },
-  ]
-
   return (
     <div className="xp-home xp-shell relative flex min-h-screen flex-col">
       <Header />
@@ -173,22 +167,6 @@ export function HomeClient() {
               </Link>
             </div>
           </div>
-        </section>
-
-        {/* 3. Why Early Detection & Risk Awareness Matter */}
-        <section className="xp-chapter xp-stats" data-chapter="stats">
-          <header>
-            <h2 className="xp-display">{dict.home.whyEarlyDetectionTitle}</h2>
-            <p className="xp-lead">{dict.home.whyEarlyDetectionSubtitle}</p>
-          </header>
-          <ul className="xp-stat-list">
-            {stats.map((stat) => (
-              <li key={stat.value} className="xp-stat">
-                <b>{stat.value}</b>
-                <p>{stat.label}</p>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 4. Model Performance, read on the lightbox */}
