@@ -403,7 +403,7 @@
 
 @media (min-width: 900px) {
   .ai-advisor-panel { inset: 80px 20px 20px auto; width: 440px; height: auto; border-radius: 26px; }
-  .ai-advisor-fab { right: 24px; bottom: 92px; }
+  .ai-advisor-fab { right: 24px; bottom: 136px; }
 }
 @media (max-width: 640px) {
   .ai-advisor-entry { flex-direction: column; gap: 14px; padding: 18px; }

@@ -169,9 +169,9 @@ export function AirwayGauge() {
 }
 
 const DIVE = [
-  'Every breath forks about 23 times on its way into you.',
-  'It ends in roughly 480 million tiny air sacs.',
-  'Trouble can grow in there for a long time without a sound.',
+  'Lung cancer stays silent while it matters the most.',
+  'Waiting for pain or shortness of breath waits too long.',
+  'Early risk screening turns silence into a clear signal.',
 ]
 
 /** Three lines that surface and pass by while the camera travels into the bronchi. */
