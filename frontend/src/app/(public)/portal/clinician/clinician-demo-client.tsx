@@ -94,7 +94,7 @@ export function ClinicianDemoClient() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Replacing opaque "black-box" predictions with transparent SHAP feature attributions, enabling pulmonologists to make defensible, evidence-backed referral decisions.
+            Replacing opaque &ldquo;black-box&rdquo; predictions with transparent SHAP feature attributions, enabling pulmonologists to make defensible, evidence-backed referral decisions.
           </p>
         </div>
 
@@ -283,7 +283,7 @@ export function ClinicianDemoClient() {
 
               <div className="pt-2">
                 <Link
-                  href="/clinical"
+                  href="/clinical/cases"
                   className={buttonVariants({
                     variant: 'default',
                     size: 'sm',
@@ -292,7 +292,7 @@ export function ClinicianDemoClient() {
                 >
                   <span className="flex items-center gap-1.5">
                     <Stethoscope className="size-3.5" />
-                    <span>Open Full Clinical Workspace</span>
+                    <span>Review and decide on a case</span>
                   </span>
                   <ArrowRight className="size-3.5" />
                 </Link>

@@ -1,6 +1,7 @@
 import React from 'react'
 import {
   LayoutDashboard,
+  ClipboardCheck,
   Users,
   Activity,
   AlertTriangle,
@@ -23,6 +24,11 @@ export function getClinicalNav(
       label: isBn ? 'ক্লিনিক্যাল ড্যাশবোর্ড' : 'Clinical Dashboard',
       href: '/clinical',
       icon: React.createElement(LayoutDashboard, { className: 'size-4' }),
+    },
+    {
+      label: isBn ? 'শেয়ার করা ফলাফল' : 'Shared Results',
+      href: '/clinical/cases',
+      icon: React.createElement(ClipboardCheck, { className: 'size-4' }),
     },
     {
       label: isBn ? 'রোগী ডিরেক্টরি' : 'Patient Directory',

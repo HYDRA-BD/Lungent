@@ -55,7 +55,7 @@ export function InteractiveUserGuide() {
             <div className="space-y-1">
               <h4 className="text-sm font-bold text-foreground">Answer basic health questions</h4>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                Click <strong>"Run AI Assessment"</strong> and answer basic questions about your age, smoking history, and symptoms. No expensive tests or scans needed.
+                Click <strong>&ldquo;Run AI Assessment&rdquo;</strong> and answer basic questions about your age, smoking history, and symptoms. No expensive tests or scans needed.
               </p>
             </div>
           </div>

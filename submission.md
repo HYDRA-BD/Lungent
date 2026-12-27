@@ -63,7 +63,7 @@ Lungent flips the screening funnel. Instead of relying on expensive imaging firs
 ### Responsible AI & Safety Framework
 ```text
 1. Equity-Aware Sensitivity Floor: Enforces a strict minimum sensitivity threshold of 85% across all racial, socio-economic, and rural demographic subgroups. Includes an access-aware cost multiplier (1.5x penalty on false negatives for marginalized patients).
-2. Transient In-Memory Processing: Assessment answers are processed in memory and not saved. For usage statistics the backend stores only a timestamp, age bracket, state, air-quality category, risk tier and equity-rule flag, with no name, contact or identifier.
+2. Transient In-Memory Processing: Assessment answers are processed in memory and not saved by default. If a signed-in person agrees to share a result with a clinician, that result, the answers behind it and the clinician's decision are saved, without name, contact details or state. For usage statistics the backend stores only a timestamp, age bracket, state, air-quality category, risk tier and equity-rule flag, with no name, contact or identifier.
 3. Transparency & Disclaimers: Every risk calculation is accompanied by patient-specific SHAP attributions, USPSTF guideline citations, and clear non-diagnostic clinical boundaries.
 4. PII Redaction & Cryptographic Audit: Tamper-evident session verification uses salted SHA-256 digital seals on all generated clinical PDF summaries; no plain-text patient identifiers are stored.
 ```

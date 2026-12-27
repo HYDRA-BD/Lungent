@@ -37,6 +37,8 @@ import { resetAmbient, setAmbient } from '@/experience/store'
 import { ResultAdvisor } from '@/modules/assistant/components/result-advisor'
 import '@/modules/assistant/components/assistant.css'
 import { buildResultContext } from '@/modules/assistant/build-context'
+import { ShareResult } from '@/modules/case-review/components/share-result'
+import { SharedResults } from '@/modules/case-review/components/shared-results'
 
 // Types
 interface FormData {
@@ -213,6 +215,7 @@ export function AIAssessmentClient() {
   // The answers as they were when the assessment ran, so later edits cannot change what the assistant is told.
   const [submittedForm, setSubmittedForm] = useState<FormData | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [sharedCount, setSharedCount] = useState(0)
   const [downloading, setDownloading] = useState(false)
   const resultRef = useRef<HTMLDivElement>(null)
 
@@ -506,6 +509,8 @@ export function AIAssessmentClient() {
       </p>
       <main className="flex-1 py-10 sm:py-14">
         <SectionContainer size="lg" className="xl:max-w-[1600px] xl:px-[7vw]">
+
+          <SharedResults key={sharedCount} />
 
           {/* Page Header */}
           <div className="mb-10 space-y-4">
@@ -1234,6 +1239,31 @@ export function AIAssessmentClient() {
                     {/* A fresh result remounts the advisor, which starts a new conversation. */}
                     {advisorContext && (
                       <ResultAdvisor key={`${advisorContext.tier}-${advisorContext.scorePercent}-${advisorContext.profile.packYears}-${advisorContext.profile.ageBand}-${advisorContext.profile.bmi}`} context={advisorContext} />
+                    )}
+
+                    {submittedForm && (
+                      <ShareResult
+                        key={JSON.stringify(submittedForm)}
+                        onShared={() => setSharedCount((n) => n + 1)}
+                        answers={{
+                          age: submittedForm.age,
+                          sex: submittedForm.sex === 2 ? 2 : 1,
+                          bmi: submittedForm.bmi,
+                          packYears: submittedForm.packYears,
+                          packsPerDay: submittedForm.packsPerDay,
+                          yearsSmoked: submittedForm.yearsSmoked,
+                          asthma: submittedForm.asthma,
+                          copd: submittedForm.copd || submittedForm.chronicBronchitis || submittedForm.emphysema,
+                          respBurden: submittedForm.respBurden || submittedForm.asthma || submittedForm.copd || submittedForm.chronicBronchitis || submittedForm.emphysema,
+                          heartAttack: submittedForm.heartAttack,
+                          chd: submittedForm.chd || submittedForm.angina,
+                          stroke: submittedForm.stroke,
+                          diabetes: submittedForm.diabetes,
+                          chronicBurden: submittedForm.chronicBurden || submittedForm.heartAttack || submittedForm.chd || submittedForm.angina || submittedForm.stroke || submittedForm.diabetes,
+                          lowAccess: submittedForm.lowAccess,
+                          state: submittedForm.state,
+                        }}
+                      />
                     )}
 
                     {/* TWO-COLUMN GRID BELOW TOP GROUP: SHAP + Environmental Data */}

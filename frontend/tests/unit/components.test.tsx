@@ -125,16 +125,12 @@ describe('Logo Component', () => {
 })
 
 describe('LanguageSwitcher Component', () => {
-  it('renders bilingual options and triggers language changes', () => {
-    render(
+  it('offers no language choice while only English is available', () => {
+    const { container } = render(
       <LanguageProvider>
         <LanguageSwitcher variant="pill" />
       </LanguageProvider>
     )
-    const banglaBtn = screen.getByRole('button', { name: 'বাংলা' })
-    expect(banglaBtn).toBeInTheDocument()
-
-    fireEvent.click(banglaBtn)
-    expect(banglaBtn).toHaveAttribute('aria-pressed', 'true')
+    expect(container).toBeEmptyDOMElement()
   })
 })

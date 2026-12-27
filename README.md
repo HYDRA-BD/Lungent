@@ -78,6 +78,16 @@ Lungent is designed for a multi-disciplinary healthcare ecosystem. We have built
 
 ---
 
+### Clinician review
+
+A person can share a result from the assessment page. At `/clinical/cases` a clinician then sees the result, the factors behind it and the USPSTF 2021 criteria, checks medicines, and records a decision with next steps. Changing the model's risk level needs a reason, and saved decisions cannot be edited.
+
+The medicine check flags medicines whose levels can shift when a person stops smoking, and reasons to avoid bupropion. It is a fixed table from the [NHS Specialist Pharmacy Service](https://www.sps.nhs.uk/articles/managing-specific-interactions-with-smoking/) and the [FDA bupropion label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020358s070lbl.pdf). It gives no dose advice, marks unknown medicines "not checked", and has not yet been reviewed by a pharmacist.
+
+Only clinicians see results other people shared. Admin and judge accounts see practice cases and their own.
+
+---
+
 ## 🎨 UI/UX & Animation
 
 Lungent features a premium, state-of-the-art clinical interface designed to build trust and reduce cognitive load:
@@ -92,7 +102,7 @@ Lungent features a premium, state-of-the-art clinical interface designed to buil
 ## 🛡️ Security & Privacy
 
 Because Lungent handles sensitive health data, strict security protocols are built into the architecture:
-- **Transient In-Memory Processing:** Patient inputs are held ephemerally in memory during inference; zero patient biometric data is permanently persisted to disk.
+- **Transient In-Memory Processing:** Assessment answers are held in memory during inference and are not saved by default. If a signed-in person agrees to share a result with a clinician, that result, the answers behind it and the clinician's decision are saved, without name, contact details or state.
 - **Supabase Authentication:** Secure, encrypted role-based authentication and user session management powered by Supabase Auth.
 - **Cryptographic Report Integrity:** In-memory clinical PDF reports synthesized on-demand with SHA-256 digital seals.
 - **Medical Disclaimers & Ethics:** The UI enforces strict clinical boundaries, making it explicitly clear that the tool is a research-based pre-screening aid.
@@ -194,6 +204,27 @@ Run the development server:
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+### Run the checks
+
+GitHub Actions runs these on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). They need no database or API key, and the tests make no network calls.
+
+```bash
+# Frontend
+cd frontend
+pnpm typecheck
+pnpm lint:ci
+pnpm test
+pnpm build
+
+# Backend API (needs uv)
+cd ../backend
+uv run --no-project --with-requirements requirements-test.txt pytest test_api.py
+```
+
+These tests check behaviour, limits and access rules. They do not measure model accuracy.
 
 ---
 
