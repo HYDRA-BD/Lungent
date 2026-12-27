@@ -145,41 +145,81 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
 
   try {
     const supabase = await createServerClient()
+    const hasServiceRoleKey = Boolean(
+      process.env.SUPABASE_SERVICE_ROLE_KEY &&
+      !process.env.SUPABASE_SERVICE_ROLE_KEY.includes('placeholder')
+    )
 
-    // Base URL for email confirmation callback
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-    const emailRedirectTo = `${siteUrl}/auth/callback?type=signup`
+    let authUser: { id: string; email_confirmed_at?: string | null } | null = null
 
-    const { data: authData, error: authError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
+    // General User & AI Builders Congress: skip email verification via admin createUser when available
+    if (role !== 'Admin' && hasServiceRoleKey) {
+      const admin = createAdminClient()
+      const { data: created, error: createError } = await admin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
           full_name: fullName,
           phone_number: phoneNumber || null,
           preferred_language: preferredLanguage,
           role,
         },
-        emailRedirectTo,
-      },
-    })
+      })
 
-    if (authError) {
-      if (authError.message.toLowerCase().includes('already registered')) {
+      if (createError) {
+        if (createError.message.toLowerCase().includes('already') || createError.message.toLowerCase().includes('exists')) {
+          return {
+            success: false,
+            error: 'An account with this email address already exists. Please sign in instead.',
+            code: 'USER_ALREADY_EXISTS',
+          }
+        }
         return {
           success: false,
-          error: 'An account with this email address already exists. Please sign in instead.',
-          code: 'USER_ALREADY_EXISTS',
+          error: createError.message || 'Unable to complete registration. Please try again.',
+          code: createError.code,
         }
       }
-      return {
-        success: false,
-        error: authError.message || 'Unable to complete registration. Please try again.',
-        code: authError.code,
+
+      authUser = created.user
+    } else {
+      // Base URL for email confirmation callback (used for Admin or when service role key is absent)
+      const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+      const emailRedirectTo = `${siteUrl}/auth/callback?type=signup`
+
+      const { data: authData, error: authError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            phone_number: phoneNumber || null,
+            preferred_language: preferredLanguage,
+            role,
+          },
+          emailRedirectTo,
+        },
+      })
+
+      if (authError) {
+        if (authError.message.toLowerCase().includes('already registered')) {
+          return {
+            success: false,
+            error: 'An account with this email address already exists. Please sign in instead.',
+            code: 'USER_ALREADY_EXISTS',
+          }
+        }
+        return {
+          success: false,
+          error: authError.message || 'Unable to complete registration. Please try again.',
+          code: authError.code,
+        }
       }
+
+      authUser = authData.user
     }
 
-    const authUser = authData.user
     if (!authUser) {
       return {
         success: false,
@@ -205,7 +245,7 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
             email,
             phone_number: phoneNumber || null,
             preferred_language: preferredLanguage as 'en' | 'bn',
-            status: authUser.email_confirmed_at ? 'active' : 'pending_verification',
+            status: role === 'Admin' ? 'pending_verification' : 'active',
           })
           .select('id')
           .single()
@@ -250,10 +290,20 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
     }
 
     // If General User or AI Builders Congress, immediately log in using signInWithPassword
-    await supabase.auth.signInWithPassword({
+    const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
+
+    if (signInError) {
+      return {
+        success: false,
+        error: signInError.message.toLowerCase().includes('email not confirmed')
+          ? 'Your account was created, but email confirmation is still enabled in Supabase Auth settings.'
+          : signInError.message || 'Account created, but automatic sign-in failed. Please sign in manually.',
+        code: signInError.code,
+      }
+    }
 
     if (cookieStore) {
       cookieStore.set('lungent_role', role, { path: '/', httpOnly: false, maxAge: 60 * 60 * 24 * 7 })
