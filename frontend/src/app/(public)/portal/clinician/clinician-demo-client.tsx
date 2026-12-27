@@ -94,7 +94,7 @@ export function ClinicianDemoClient() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Replacing opaque "black-box" predictions with transparent SHAP feature attributions, enabling pulmonologists to make defensible, evidence-backed referral decisions.
+            Replacing opaque &ldquo;black-box&rdquo; predictions with transparent SHAP feature attributions, enabling pulmonologists to make defensible, evidence-backed referral decisions.
           </p>
         </div>
 

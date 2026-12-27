@@ -40,7 +40,7 @@ export function startEngine(canvas: HTMLCanvasElement, currentPath: () => string
     const vh = window.innerHeight
 
     if (!sections.length) {
-      let key: SceneKey = sceneForPath(path)
+      const key: SceneKey = sceneForPath(path)
       const tier = key === 'assess' ? signal.tier : null
       const target = sceneView(key, { ...options, tier })
       if (key === 'assess') {

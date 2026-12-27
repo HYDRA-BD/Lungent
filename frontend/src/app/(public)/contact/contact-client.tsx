@@ -119,7 +119,7 @@ export function ContactClient() {
 
     // Trigger email client directly
     try {
-      window.location.href = mailtoUrl
+      window.location.assign(mailtoUrl)
     } catch {
       // Handled by manual button in UI
     }

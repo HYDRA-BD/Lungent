@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { createBrowserClient } from '@/lib/supabase'
+import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { clientEnvSchema, serverEnvSchema } from '@/lib/validation/env'
 
 describe('Supabase Client Scaffolding & Validation', () => {
@@ -7,14 +8,15 @@ describe('Supabase Client Scaffolding & Validation', () => {
     vi.resetModules()
   })
 
-  it('throws descriptive error if NEXT_PUBLIC_SUPABASE_URL is missing in browser client', () => {
+  it('keeps public pages working, and reports itself unconfigured, when the environment is missing', () => {
     const originalUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
     const originalKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
     delete process.env.NEXT_PUBLIC_SUPABASE_URL
     delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-    expect(() => createBrowserClient()).toThrow(/Missing required Supabase environment variables/)
+    expect(isSupabaseConfigured()).toBe(false)
+    expect(() => createBrowserClient()).not.toThrow()
 
     if (originalUrl) process.env.NEXT_PUBLIC_SUPABASE_URL = originalUrl
     if (originalKey) process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = originalKey
