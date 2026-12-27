@@ -18,7 +18,7 @@ import {
 import { logAuditEvent } from './audit'
 import { ROLE_PERMISSIONS_MAP } from '@/lib/security/permissions'
 import type { UserWithRoles, UserRole } from '@/types'
-import { type AppRole, normalizeAppRole } from '@/lib/auth-roles'
+import { type AppRole, normalizeAppRole, trustedAppRole } from '@/lib/auth-roles'
 
 export type AuthResult<T = unknown> =
   | { success: true; data: T; message?: string }
@@ -26,14 +26,14 @@ export type AuthResult<T = unknown> =
 
 const STATIC_FALLBACK_TIMESTAMP = '2026-01-01T00:00:00.000Z'
 
-const MEMORY_DEMO_ACCOUNTS: Record<string, { role: AppRole; password?: string; fullName?: string }> = {
-  'patient@lungent.org': { role: 'General User', password: 'Password123!' },
-  'user@lungent.org': { role: 'General User', password: 'Password123!' },
-  'congress@lungent.org': { role: 'AI Builders Congress', password: 'Password123!' },
-  'builder@lungent.org': { role: 'AI Builders Congress', password: 'Password123!' },
-  'admin@lungent.org': { role: 'Admin', password: 'Password123!' },
-  'aibuilderscongress@aibc.com': { role: 'AI Builders Congress', password: '!A1i9n7k1', fullName: 'AI Builders Congress Judge' },
-  'aibuilderscongress.@aibc.com': { role: 'AI Builders Congress', password: '!A1i9n7k1', fullName: 'AI Builders Congress Judge' },
+// Demo mode only (no Supabase configured). Passwords are not stored or checked there.
+const MEMORY_DEMO_ACCOUNTS: Record<string, { role: AppRole; fullName?: string }> = {
+  'patient@lungent.org': { role: 'General User' },
+  'user@lungent.org': { role: 'General User' },
+  'congress@lungent.org': { role: 'AI Builders Congress' },
+  'builder@lungent.org': { role: 'AI Builders Congress' },
+  'admin@lungent.org': { role: 'Admin' },
+  'aibuilderscongress@aibc.com': { role: 'AI Builders Congress', fullName: 'AI Builders Congress Judge' },
 }
 
 async function getSafeCookieStore() {
@@ -80,7 +80,7 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
   // If Supabase environment is not configured, supply mock registration with persistence
   if (!isSupabaseConfigured()) {
     const cookieStore = await getSafeCookieStore()
-    let accounts: Record<string, { role: AppRole; password?: string; fullName?: string }> = {
+    let accounts: Record<string, { role: AppRole; fullName?: string }> = {
       ...MEMORY_DEMO_ACCOUNTS,
     }
     if (cookieStore) {
@@ -92,7 +92,6 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
 
     accounts[email.toLowerCase()] = {
       role,
-      password,
       fullName,
     }
     MEMORY_DEMO_ACCOUNTS[email.toLowerCase()] = accounts[email.toLowerCase()]
@@ -105,27 +104,6 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
       })
     }
 
-    // Role-specific immediate authentication policy:
-    // General Users and Judges auto-login immediately; Admins require verification
-    if (role === 'Admin') {
-      if (cookieStore) {
-        cookieStore.delete('lungent_auth_demo')
-        cookieStore.delete('lungent_role')
-      }
-      return {
-        success: true,
-        data: {
-          userId: 'demo-user-' + Math.random().toString(36).substring(2, 9),
-          requiresVerification: false,
-          role,
-          autoLogin: false,
-          requiresApproval: true,
-        },
-        message: 'Registration successful. An administrator must verify your account before you can log in.',
-      }
-    }
-
-    // Auto-login for General User and AI Builders Congress
     if (cookieStore) {
       cookieStore.set('lungent_auth_demo', 'true', { path: '/', httpOnly: true, maxAge: 60 * 60 * 24 * 7 })
       cookieStore.set('lungent_role', role, { path: '/', httpOnly: false, maxAge: 60 * 60 * 24 * 7 })
@@ -152,8 +130,8 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
 
     let authUser: { id: string; email_confirmed_at?: string | null } | null = null
 
-    // General User & AI Builders Congress: skip email verification via admin createUser when available
-    if (role !== 'Admin' && hasServiceRoleKey) {
+    // Skip email verification via admin createUser when available
+    if (hasServiceRoleKey) {
       const admin = createAdminClient()
       const { data: created, error: createError } = await admin.auth.admin.createUser({
         email,
@@ -184,7 +162,7 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
 
       authUser = created.user
     } else {
-      // Base URL for email confirmation callback (used for Admin or when service role key is absent)
+      // Base URL for email confirmation callback (used when the service role key is absent)
       const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
       const emailRedirectTo = `${siteUrl}/auth/callback?type=signup`
 
@@ -245,7 +223,7 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
             email,
             phone_number: phoneNumber || null,
             preferred_language: preferredLanguage as 'en' | 'bn',
-            status: role === 'Admin' ? 'pending_verification' : 'active',
+            status: 'active',
           })
           .select('id')
           .single()
@@ -253,7 +231,7 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
         if (!profileErr && newProfile) {
           await admin.from('user_roles').insert({
             user_id: newProfile.id,
-            role_id: role === 'Admin' ? 'administrator' : 'patient',
+            role_id: 'patient',
           })
         }
       }
@@ -268,28 +246,7 @@ export async function register(input: RegisterInput): Promise<AuthResult<{ userI
 
     const cookieStore = await getSafeCookieStore()
 
-    // Role-specific authentication policy:
-    // If Admin, sign out immediately and require administrator verification
-    if (role === 'Admin') {
-      await supabase.auth.signOut()
-      if (cookieStore) {
-        cookieStore.delete('lungent_auth_demo')
-        cookieStore.delete('lungent_role')
-      }
-      return {
-        success: true,
-        data: {
-          userId: authUser.id,
-          requiresVerification: false,
-          role,
-          autoLogin: false,
-          requiresApproval: true,
-        },
-        message: 'Registration successful. An administrator must verify your account before you can log in.',
-      }
-    }
-
-    // If General User or AI Builders Congress, immediately log in using signInWithPassword
+    // Log in immediately
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -345,7 +302,7 @@ export async function login(input: LoginInput): Promise<AuthResult<{ user: UserW
   // If Supabase environment is not configured, supply mock authentication with role verification
   if (!isSupabaseConfigured()) {
     const cookieStore = await getSafeCookieStore()
-    let accounts: Record<string, { role: AppRole; password?: string; fullName?: string }> = {
+    let accounts: Record<string, { role: AppRole; fullName?: string }> = {
       ...MEMORY_DEMO_ACCOUNTS,
     }
 
@@ -422,8 +379,7 @@ export async function login(input: LoginInput): Promise<AuthResult<{ user: UserW
       }
     }
 
-    // Extract assigned role from account user_metadata
-    const assignedRole = normalizeAppRole(authData.user.user_metadata?.role)
+    const assignedRole = trustedAppRole(authData.user)
 
     // Role verification: Verify that the role the user selected matches stored account role
     if (assignedRole !== selectedRole) {
@@ -557,8 +513,12 @@ export async function logout(): Promise<AuthResult<void>> {
 /**
  * Quick role simulation for Hackathon judges & reviewers.
  * Establishes an instant demo session with any of the 6 canonical RBAC roles.
+ * Demo mode only: refused when real authentication is configured.
  */
 export async function quickDemoLogin(role: AppRole): Promise<AuthResult<{ role: AppRole }>> {
+  if (isSupabaseConfigured()) {
+    return { success: false, error: 'Demo sign-in is not available here.', code: 'DEMO_DISABLED' }
+  }
   const cookieStore = await getSafeCookieStore()
   if (cookieStore) {
     cookieStore.set('lungent_auth_demo', 'true', { path: '/', httpOnly: true, maxAge: 60 * 60 * 24 * 7 })
@@ -575,29 +535,21 @@ export async function quickDemoLogin(role: AppRole): Promise<AuthResult<{ role: 
  * Retrieves the currently active application role.
  */
 export async function getCurrentAppRole(): Promise<AppRole | null> {
-  const cookieStore = await getSafeCookieStore()
-  const roleCookie = cookieStore?.get('lungent_role')?.value
-  const hasDemo = cookieStore?.get('lungent_auth_demo')?.value === 'true'
-
-  if (roleCookie) {
-    return normalizeAppRole(roleCookie)
-  }
-
-  if (hasDemo) {
-    return 'General User'
-  }
-
   if (isSupabaseConfigured()) {
     try {
       const supabase = await createServerClient()
       const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
-        return normalizeAppRole(user.user_metadata?.role)
-      }
-    } catch {}
+      return user ? trustedAppRole(user) : null
+    } catch {
+      return null
+    }
   }
 
-  return null
+  // Demo mode: cookies are the only session there is.
+  const cookieStore = await getSafeCookieStore()
+  const roleCookie = cookieStore?.get('lungent_role')?.value
+  if (roleCookie) return normalizeAppRole(roleCookie)
+  return cookieStore?.get('lungent_auth_demo')?.value === 'true' ? 'General User' : null
 }
 
 /**

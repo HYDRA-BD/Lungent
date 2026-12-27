@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import type { Database } from '@/types/database'
-import { normalizeAppRole, evaluateRouteAccess, type AppRole } from '@/lib/auth-roles'
+import { normalizeAppRole, trustedAppRole, evaluateRouteAccess, type AppRole } from '@/lib/auth-roles'
 
 const AUTH_PAGES = [
   '/login',
@@ -61,10 +61,8 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
       const { data: { user }, error } = await supabase.auth.getUser()
       if (user && !error) {
         isAuthenticated = true
-        // Authoritative role comes from verified server-side JWT metadata
-        // Client cookies cannot elevate privileges to Admin or AI Builders Congress
-        const metadataRole = user.app_metadata?.role || user.user_metadata?.role
-        userRole = normalizeAppRole(metadataRole || 'General User')
+        // Neither cookies nor user-editable metadata can elevate privileges
+        userRole = trustedAppRole(user)
       } else {
         // If Supabase is configured and getUser returns no session, the request is unauthenticated
         isAuthenticated = false

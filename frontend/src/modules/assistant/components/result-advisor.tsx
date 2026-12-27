@@ -1,5 +1,6 @@
 'use client'
 
+import { formatRisk } from '@/lib/risk-display'
 import * as React from 'react'
 import { ArrowUp, ArrowUpRight, Lock, MessageCircleQuestion, Square, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -88,7 +89,7 @@ export function ResultAdvisor({ context }: { context: ResultContext }) {
         <AssistantOrb variant="compact" state="idle" className="ai-advisor-orb" />
         <div className="min-w-0 space-y-3">
           <div>
-            <h3 id="advisor-title" className="text-xl font-bold leading-tight tracking-tight sm:text-2xl">Not sure what {context.scorePercent.toFixed(1)}% means?</h3>
+            <h3 id="advisor-title" className="text-xl font-bold leading-tight tracking-tight sm:text-2xl">Not sure what this result means?</h3>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">Ask the assistant. It can see your result and the factors behind it, and answers from health guidelines.</p>
           </div>
           <ul className="flex flex-wrap gap-2" aria-label="Suggested questions">
@@ -120,7 +121,7 @@ export function ResultAdvisor({ context }: { context: ResultContext }) {
             <AssistantOrb variant="compact" state={orb} size="46px" className="ai-advisor-orb-sm" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">Your result, explained</p>
-              <p className="truncate text-xs text-muted-foreground">{advice.name} · {context.scorePercent.toFixed(1)}%</p>
+              <p className="truncate text-xs text-muted-foreground">{advice.name} · {formatRisk(context.scorePercent / 100)}</p>
             </div>
             {turns.length > 0 && (
               <Button type="button" variant="ghost" size="sm" onClick={clear} className="h-8 rounded-full px-3 text-xs">Clear</Button>

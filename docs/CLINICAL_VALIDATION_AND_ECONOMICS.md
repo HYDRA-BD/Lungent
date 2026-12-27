@@ -56,17 +56,9 @@ Policy thresholds from `backend/artifacts/policy.json`:
 - **Cost-optimal triage loss** (from `policy_detail`): **`19,704`** vs. `28,000` (refer none) and `352,483` (refer all) — a **29.6% loss reduction vs. no screening** and **94.4% reduction vs. referring everyone**.
 - **Uncertainty flagging:** `4.67%` of held-out test records exhibit elevated inter-model disagreement across the 9-model ladder (`XGBoost`, `LightGBM`, `CatBoost` × `{case, balanced, control}`) and are conservatively escalated to `REVIEW`.
 
-### 2.4 Transparency: Calibrated Raw Probability vs. UI Display Index
+### 2.4 How the estimate is shown
 
-Because population-level lung cancer prevalence is low (`~0.085%`), a clinically high-risk patient above `t_in = 0.626%` often has a raw calibrated probability around **`1.4%`**. Displaying raw `1.4%` on a `0–100%` bar misleads non-technical users.
-
-Therefore, the frontend (`toDisplayRiskPercent` in `ai-assessment-client.tsx`) applies a **strictly monotonic piecewise nonlinear display index** while leaving backend predictions completely unchanged:
-
-- **Low Risk** (`0% → 0.024%` raw) → **`0% – 20%`** display *(linear)*
-- **Moderate Risk** (`0.024% → 0.626%` raw) → **`20% – 30%`** display *(log-scaled)*
-- **High Risk** (`0.626% → 100%` raw) → **`30% – 99.9%`** display *(saturating curve; `1.4%` raw = **`50.0%`**, `60%` raw = `97.8%`)*
-
-The UI explicitly prints the underlying raw calibrated model probability directly beneath the gauge for full clinical auditability.
+Most estimates are far below 1%, so a bare percentage is easy to misread. The app shows the risk level first, then a count: a `1.4%` estimate reads **"about 140 in 10,000"**, with the probability printed beneath it. The bar uses a stretched scale to keep the three levels visible and carries no percentage. The gauge and the assistant use the same function (`frontend/src/lib/risk-display.ts`), so one result never appears as two different numbers.
 
 ---
 

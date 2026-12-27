@@ -99,7 +99,7 @@ export const FAQS_DATA: FAQItem[] = [
     questionEn: 'How does Lungent prioritize patient safety regarding False Negatives?',
     questionBn: 'ফলস নেগেটিভ (False Negative) ঝুঁকি এড়াতে লানজেন্ট কীভাবে কাজ করে?',
     answerEn:
-      'In early cancer screening, a false negative (failing to identify an individual who actually has disease) has severe clinical consequences. Lungent is specifically calibrated and engineered to minimize false negatives, maintaining high discrimination (ROC-AUC 0.85) and 94.4% sensitivity in external validation so that high-risk individuals are never missed during initial triage.',
+      'In early cancer screening, a false negative (failing to identify an individual who actually has disease) has severe clinical consequences. The research model behind Lungent sets a deliberately cautious boundary for Low Risk: in the held-out test set, none of the 68 lung cancer cases were rated Low Risk, at the cost of asking about 4 in 10 people to follow up. Cases can still be missed. A Low Risk result does not rule out cancer, and anyone with symptoms should see a doctor.',
     answerBn:
       'প্রাথমিক ট্রায়াজে ফলস নেগেটিভের (রোগী থাকা সত্ত্বেও শনাক্ত না হওয়া) ঝুঁকি সবচেয়ে বিপজ্জনক। লানজেন্ট এমনভাবে ক্যালিব্রেট করা হয়েছে যাতে ফলস নেগেটিভ সর্বনিম্ন পর্যায়ে থাকে এবং উচ্চ ঝুঁকিপূর্ণ রোগীদের প্রাথমিক স্তরেই বিশেষজ্ঞের নজরে আনা যায়।',
   },

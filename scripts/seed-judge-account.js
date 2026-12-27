@@ -34,17 +34,16 @@ const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
+const JUDGE_PASSWORD = process.env.JUDGE_PASSWORD;
+if (!JUDGE_PASSWORD || JUDGE_PASSWORD.length < 12) {
+  console.error('Set JUDGE_PASSWORD (12 or more characters) before running. Never commit it.');
+  process.exit(1);
+}
+
 const TARGET_USERS = [
   {
     email: 'aibuilderscongress@aibc.com',
-    password: '!A1i9n7k1',
-    role: 'AI Builders Congress',
-    fullName: 'AI Builders Congress Judge',
-  },
-  // Alias with dot before @ in case entered verbatim
-  {
-    email: 'aibuilderscongress.@aibc.com',
-    password: '!A1i9n7k1',
+    password: JUDGE_PASSWORD,
     role: 'AI Builders Congress',
     fullName: 'AI Builders Congress Judge',
   },
@@ -60,8 +59,8 @@ async function seed() {
         email: user.email,
         password: user.password,
         email_confirm: true,
+        app_metadata: { role: user.role }, // the only place the app reads roles from
         user_metadata: {
-          role: user.role,
           full_name: user.fullName,
           is_verified: true,
         },
@@ -77,8 +76,8 @@ async function seed() {
             await supabase.auth.admin.updateUserById(existing.id, {
               password: user.password,
               email_confirm: true,
+              app_metadata: { role: user.role },
               user_metadata: {
-                role: user.role,
                 full_name: user.fullName,
                 is_verified: true,
               },
@@ -130,7 +129,7 @@ async function seed() {
   console.log('\n\x1b[32m[Provisioning Complete]\x1b[0m');
   console.log('Credentials for Judges:');
   console.log('Email:    aibuilderscongress@aibc.com');
-  console.log('Password: !A1i9n7k1');
+  console.log('Password: the JUDGE_PASSWORD you supplied');
   console.log('Role:     AI Builders Congress');
 }
 

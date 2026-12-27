@@ -6,11 +6,15 @@
 DO $$
 DECLARE
   target_email text := 'aibuilderscongress@aibc.com';
-  target_pass  text := '!A1i9n7k1';
+  target_pass  text := 'REPLACE_BEFORE_RUNNING'; -- never commit the real value
   target_role  text := 'AI Builders Congress';
   user_id      uuid;
   profile_id   uuid;
 BEGIN
+  IF target_pass = 'REPLACE_BEFORE_RUNNING' OR length(target_pass) < 12 THEN
+    RAISE EXCEPTION 'Set target_pass to a new password of 12 or more characters first';
+  END IF;
+
   -- 1. Check if user already exists in auth.users
   SELECT id INTO user_id FROM auth.users WHERE email = target_email;
 
@@ -39,9 +43,9 @@ BEGIN
       target_email,
       crypt(target_pass, gen_salt('bf')),
       now(),
-      '{"provider": "email", "providers": ["email"]}'::jsonb,
+      -- raw_app_meta_data is the only place the app reads roles from
+      '{"provider": "email", "providers": ["email"]}'::jsonb || jsonb_build_object('role', target_role),
       jsonb_build_object(
-        'role', target_role,
         'full_name', 'AI Builders Congress Judge',
         'is_verified', true
       ),
@@ -57,8 +61,8 @@ BEGIN
     SET 
       encrypted_password = crypt(target_pass, gen_salt('bf')),
       email_confirmed_at = COALESCE(email_confirmed_at, now()),
+      raw_app_meta_data = COALESCE(raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', target_role),
       raw_user_meta_data = raw_user_meta_data || jsonb_build_object(
-        'role', target_role,
         'full_name', 'AI Builders Congress Judge',
         'is_verified', true
       ),
@@ -99,7 +103,7 @@ BEGIN
 END $$;
 
 -- Verify creation:
-SELECT id, email, raw_user_meta_data->>'role' as role, email_confirmed_at
+SELECT id, email, raw_app_meta_data->>'role' as role, email_confirmed_at
 FROM auth.users
 WHERE email = 'aibuilderscongress@aibc.com';
 

@@ -91,6 +91,16 @@ export function normalizeAppRole(raw?: string | null): AppRole {
 }
 
 /**
+ * The role an account really holds. Reads `app_metadata`, which only the service
+ * role can write. `user_metadata` is editable by the account owner, so a role
+ * found there must never grant access.
+ */
+export function trustedAppRole(user: { app_metadata?: Record<string, unknown> | null }): AppRole {
+  const role = user.app_metadata?.role
+  return typeof role === 'string' ? normalizeAppRole(role) : 'General User'
+}
+
+/**
  * Checks if the user is authorized to view the /docs page.
  * Allowed ONLY for 'Admin' and 'AI Builders Congress'.
  */

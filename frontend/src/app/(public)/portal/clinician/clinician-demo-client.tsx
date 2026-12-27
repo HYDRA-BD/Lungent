@@ -25,70 +25,35 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { formatProbability, formatRisk } from '@/lib/risk-display'
+import { DEMO_CASES, type DemoTier } from '@/lib/data/clinician-demo-cases'
+
+const TIER_PLAN: Record<DemoTier, { label: string; color: string; action: string; guidance: string }> = {
+  REFER: {
+    label: 'High Risk',
+    color: 'bg-destructive/15 text-destructive border-destructive/30',
+    action: 'Evaluate for low-dose CT and pulmonology referral',
+    guidance: 'Confirm smoking history, symptoms and fitness for follow-up before ordering a scan. Most people in this group do not have lung cancer.',
+  },
+  REVIEW: {
+    label: 'Moderate Risk',
+    color: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
+    action: 'Clinical review and shared decision-making',
+    guidance: 'Check screening eligibility and symptoms, then agree a follow-up date with the patient. About half of the cases in the test set were in this group.',
+  },
+  'RULE-OUT': {
+    label: 'Low Risk',
+    color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
+    action: 'Routine care and advice to stay smoke-free',
+    guidance: 'A Low Risk estimate does not rule out lung cancer. Symptoms such as coughing blood or unexplained weight loss need review whatever the result.',
+  },
+}
 
 export function ClinicianDemoClient() {
   const [selectedPatient, setSelectedPatient] = useState<number>(0)
 
-  const clinicalCases = [
-    {
-      id: 'LGT-2026-9K1X4',
-      name: 'Abul Hashem',
-      age: 64,
-      sex: 'Male',
-      score: '0.78',
-      tier: 'REFER',
-      tierColor: 'bg-destructive/15 text-destructive border-destructive/30',
-      decision: 'Immediate LDCT Diagnostic Protocol & Thoracic Multidisciplinary Review',
-      shapFactors: [
-        { name: 'Smoking Pack-Years (38 yrs)', impact: '+0.34', type: 'risk' },
-        { name: 'Age (64 years)', impact: '+0.21', type: 'risk' },
-        { name: 'Reported Chronic Bronchitis', impact: '+0.15', type: 'risk' },
-        { name: 'Family History of Malignancy', impact: '+0.11', type: 'risk' },
-        { name: 'Daily Physical Activity (>30 min)', impact: '-0.03', type: 'protective' },
-      ],
-      clinicalGuidance:
-        'Patient satisfies high-risk criteria under BRFSS calibrated ensemble. Fast-track thoracic referral warranted within 14 working days.',
-    },
-    {
-      id: 'LGT-2026-4P8M2',
-      name: 'Salma Khatun',
-      age: 58,
-      sex: 'Female',
-      score: '0.42',
-      tier: 'REVIEW',
-      tierColor: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
-      decision: 'Secondary Outpatient Pulmonary Consultation & Spirometric Follow-up',
-      shapFactors: [
-        { name: 'Secondary Biomass Smoke (25 yrs)', impact: '+0.19', type: 'risk' },
-        { name: 'Past Smoking History (12 yrs)', impact: '+0.14', type: 'risk' },
-        { name: 'Age (58 years)', impact: '+0.12', type: 'risk' },
-        { name: 'Cessation Duration (>7 yrs ago)', impact: '-0.08', type: 'protective' },
-        { name: 'BMI within Normal Bounds (22.4)', impact: '-0.05', type: 'protective' },
-      ],
-      clinicalGuidance:
-        'Intermediate score falling in REVIEW window. Rule-out active symptoms; schedule in-person clinical review in  -  months.',
-    },
-    {
-      id: 'LGT-2026-1C7V9',
-      name: 'Tanvir Ahmed',
-      age: 41,
-      sex: 'Male',
-      score: '0.08',
-      tier: 'RULE-OUT',
-      tierColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
-      decision: 'Annual Routine Health Maintenance & Tobacco Abstinence Reinforcement',
-      shapFactors: [
-        { name: 'Zero Tobacco Consumption History', impact: '-0.38', type: 'protective' },
-        { name: 'Age < 50', impact: '-0.22', type: 'protective' },
-        { name: 'Absence of Chronic Respiratory Comorbidities', impact: '-0.14', type: 'protective' },
-        { name: 'Urban Air Pollution Exposure Index', impact: '+0.04', type: 'risk' },
-      ],
-      clinicalGuidance:
-        'Low risk baseline. Routine LDCT screening strictly not recommended; avoid unnecessary radiation and false-positive biopsies.',
-    },
-  ]
-
-  const active = clinicalCases[selectedPatient]
+  const active = DEMO_CASES[selectedPatient]
+  const plan = TIER_PLAN[active.tier]
 
   return (
     <div className="min-h-screen xp-shell flex flex-col selection:bg-primary/20">
@@ -229,12 +194,12 @@ export function ClinicianDemoClient() {
                 <span>Interpretable ML Feature Attribution (SHAP Inspector)</span>
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Select a clinical case below to inspect feature contribution weights and decision policy recommendations.
+                Three synthetic patients with saved output from the prediction API. Nobody here is real.
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              {clinicalCases.map((c, idx) => (
+              {DEMO_CASES.map((c, idx) => (
                 <button
                   key={c.id}
                   type="button"
@@ -246,7 +211,7 @@ export function ClinicianDemoClient() {
                       : 'bg-muted/60 text-muted-foreground border-border/60 hover:bg-muted'
                   )}
                 >
-                  {c.name.split(' ')[0]} ({c.tier})
+                  {c.name} ({TIER_PLAN[c.tier].label})
                 </button>
               ))}
             </div>
@@ -259,11 +224,12 @@ export function ClinicianDemoClient() {
               <div className="flex items-center justify-between pb-2 border-b border-border/40">
                 <div>
                   <h3 className="text-lg font-bold text-foreground">{active.name}</h3>
-                  <p className="text-xs text-muted-foreground font-mono">Patient ID: {active.id} • {active.sex}, Age {active.age}</p>
+                  <p className="text-xs text-muted-foreground font-mono">Synthetic case {active.id} • {active.sex}, Age {active.age}</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] text-muted-foreground block font-medium">Model Probability</span>
-                  <span className="text-2xl font-mono font-black text-foreground">{active.score}</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Model estimate</span>
+                  <span className="text-lg font-black tabular-nums text-foreground">{formatRisk(active.probability)}</span>
+                  <span className="block text-xs text-muted-foreground">{formatProbability(active.probability)}</span>
                 </div>
               </div>
 
@@ -271,23 +237,23 @@ export function ClinicianDemoClient() {
               <div className="space-y-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                   <Eye className="size-3.5 text-primary" />
-                  <span>Feature Contribution Weights (&Delta; Probability)</span>
+                  <span>What raised or lowered the estimate</span>
                 </span>
 
                 <div className="space-y-2">
-                  {active.shapFactors.map((f, i) => (
+                  {active.factors.map((f, i) => (
                     <div key={i} className="p-3 rounded-xl border border-border/60 bg-muted/30 flex items-center justify-between gap-4">
-                      <span className="text-xs sm:text-sm font-medium text-foreground">{f.name}</span>
+                      <span className="text-xs sm:text-sm font-medium text-foreground">{f.name}: {f.value}</span>
                       <div className="flex items-center gap-2 shrink-0">
                         <span
                           className={cn(
                             'font-mono text-xs font-bold px-2.5 py-0.5 rounded-md',
-                            f.type === 'risk'
+                            f.effect > 0
                               ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
                               : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                           )}
                         >
-                          {f.impact}
+                          {f.effect > 0 ? 'Raises' : 'Lowers'} {Math.abs(f.effect).toFixed(3)}
                         </span>
                       </div>
                     </div>
@@ -302,17 +268,17 @@ export function ClinicianDemoClient() {
                 <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                   3-Tier Policy Recommendation
                 </span>
-                <Badge variant="outline" className={cn('text-xs font-bold px-3 py-1 rounded-full border', active.tierColor)}>
-                  {active.tier}
+                <Badge variant="outline" className={cn('text-xs font-bold px-3 py-1 rounded-full border', plan.color)}>
+                  {plan.label}
                 </Badge>
               </div>
 
               <h4 className="text-base font-bold text-foreground">
-                {active.decision}
+                {plan.action}
               </h4>
 
               <div className="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-sky-200/60 dark:border-sky-900/40 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {active.clinicalGuidance}
+                {plan.guidance}
               </div>
 
               <div className="pt-2">

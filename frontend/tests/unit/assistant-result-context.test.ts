@@ -24,7 +24,7 @@ describe('result context', () => {
     const context = buildResultContext(facts)!
     expect(ResultContextSchema.safeParse(context).success).toBe(true)
     expect(context.profile.ageBand).toBe('55-59')
-    expect(context.scorePercent).toBe(72.3)
+    expect(context.scorePercent).toBe(72.34)
     expect(context.profile.conditions).toEqual(['COPD or chronic bronchitis', 'diabetes'])
     expect(context.factors.map((f) => [f.label, f.direction])).toEqual([['Smoking history', 'raises'], ['Age', 'raises'], ['BMI', 'lowers']])
     const text = JSON.stringify(context) + describeResult(context)

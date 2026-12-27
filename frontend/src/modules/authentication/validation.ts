@@ -10,9 +10,12 @@ export const ACTIVE_ACCESS_ROLES = [
 
 export type ActiveAccessRole = (typeof ACTIVE_ACCESS_ROLES)[number]
 
+/** Self-service sign-up never grants a privileged role. Those are provisioned by an administrator. */
+export const REGISTRATION_ROLES = ['General User'] as const
+
 export const registerSchema = z
   .object({
-    role: z.enum(ACTIVE_ACCESS_ROLES),
+    role: z.enum(REGISTRATION_ROLES),
     fullName: z
       .string()
       .trim()

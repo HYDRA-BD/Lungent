@@ -36,9 +36,14 @@ except ImportError:
 
 supabase: Client = create_client(url, service_key)
 
+judge_password = os.environ.get("JUDGE_PASSWORD", "")
+if len(judge_password) < 12:
+    print("Set JUDGE_PASSWORD (12 or more characters) before running. Never commit it.")
+    sys.exit(1)
+
 account = {
     "email": "aibuilderscongress@aibc.com",
-    "password": "!A1i9n7k1",
+    "password": judge_password,
     "role": "AI Builders Congress",
     "full_name": "AI Builders Congress Judge"
 }
@@ -50,15 +55,15 @@ try:
         "email": account["email"],
         "password": account["password"],
         "email_confirm": True,
+        "app_metadata": {"role": account["role"]},  # the only place the app reads roles from
         "user_metadata": {
-            "role": account["role"],
             "full_name": account["full_name"],
             "is_verified": True
         }
     })
     print("\033[92m[Success] Account created successfully!\033[0m")
     print(f"Email:    {account['email']}")
-    print(f"Password: {account['password']}")
+    print("Password: the JUDGE_PASSWORD you supplied")
     print(f"Role:     {account['role']}")
 except Exception as e:
     print(f"\033[93m[Notice or Error]\033[0m {e}")

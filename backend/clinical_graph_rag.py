@@ -68,7 +68,7 @@ class ClinicalKnowledgeGraph:
         })
         self._add_node("ACT_RULE_OUT_ANNUAL", "DiagnosticAction", {
             "tier": "RULE-OUT",
-            "action": "Safe to clear; continue routine annual preventive check",
+            "action": "Continue routine annual preventive check. Low risk does not rule out lung cancer; review any symptoms.",
         })
 
         # Directed Relationships

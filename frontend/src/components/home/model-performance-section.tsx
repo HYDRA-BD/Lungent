@@ -1,71 +1,14 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { motion } from 'motion/react'
-import {
-  Activity,
-  ShieldCheck,
-  Target,
-  Sparkles,
-  Layers,
-  TrendingUp,
-  Scale,
-  CheckCircle2,
-  Globe2,
-  FileText,
-  LineChart as LineChartIcon,
-  BarChart3,
-} from 'lucide-react'
-import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  BarChart,
-  Bar,
-  Cell,
-} from 'recharts'
+import { Sparkles } from 'lucide-react'
+import { EXTERNAL_TEST, INTERNAL_TEST } from '@/lib/data/model-evidence'
 import { SectionContainer } from '@/components/layouts/section-container'
 
-// ROC Curve coordinates modeling validation discrimination
-const rocData = [
-  { fpr: 0.0, internalTPR: 0.0, externalTPR: 0.0, baseline: 0.0 },
-  { fpr: 0.05, internalTPR: 0.48, externalTPR: 0.42, baseline: 0.05 },
-  { fpr: 0.1, internalTPR: 0.72, externalTPR: 0.65, baseline: 0.1 },
-  { fpr: 0.15, internalTPR: 0.84, externalTPR: 0.78, baseline: 0.15 },
-  { fpr: 0.2, internalTPR: 0.9, externalTPR: 0.85, baseline: 0.2 },
-  { fpr: 0.3, internalTPR: 0.925, externalTPR: 0.88, baseline: 0.3 },
-  { fpr: 0.45, internalTPR: 0.95, externalTPR: 0.92, baseline: 0.45 },
-  { fpr: 0.6, internalTPR: 0.97, externalTPR: 0.944, baseline: 0.6 },
-  { fpr: 0.8, internalTPR: 0.99, externalTPR: 0.98, baseline: 0.8 },
-  { fpr: 1.0, internalTPR: 1.0, externalTPR: 1.0, baseline: 1.0 },
-]
-
-// Sensitivity Comparison Data for Bar Chart
-const sensitivityComparisonData = [
-  {
-    name: 'Internal Validation (2024)',
-    sensitivity: 92.5,
-    fill: '#6b77ff',
-  },
-  {
-    name: 'External Cohort (2023)',
-    sensitivity: 94.4,
-    fill: '#ff7a95',
-  },
-]
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`
 
 export function ModelPerformanceSection() {
-  const [isMounted, setIsMounted] = useState(false)
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
   return (
     <section className="relative pt-4 pb-4 sm:pb-6 overflow-hidden">
       {/* Pulmonary Ambient Glow */}
@@ -90,403 +33,77 @@ export function ModelPerformanceSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Rigorous cross-validation and external retrospective testing demonstrate high discriminative
-            ability and clinical safety for preliminary risk stratification.
+            How the research model behind Lungent performed on people it had not seen, including where it
+            falls short. These are retrospective survey results, not a clinical trial.
           </p>
 
           {/* Validation Train/Test Split Explanatory Banner */}
           <div className="mt-4 p-3.5 rounded-2xl border border-primary/25 bg-primary/10 text-xs sm:text-sm text-foreground inline-block font-medium">
-            Trained on the 2024 CDC BRFSS dataset. Externally validated on the unseen 2023 CDC dataset to prove it works on new patients.
+            Trained on the 2024 CDC BRFSS survey, then tested on held-out 2024 records and on the separate 2023 survey. Cancer status in BRFSS is self-reported.
           </div>
         </motion.div>
 
-        {/* Side-by-Side Comparison: Internal vs. External Validation Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-10">
-          {/* CARD 1: Internal Cross-Validation (2024 Data) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
-                        className="rounded-3xl border border-border xp-panel p-7 sm:p-9 shadow-sm hover:border-primary/40 transition-all flex flex-col justify-between relative overflow-hidden group"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-primary/60" />
-
-            <div className="space-y-6">
-              <div className="flex items-center justify-between gap-3">
-                <div className="size-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-bold shadow-2xs group-hover:scale-105 transition-transform">
-                  <Layers className="size-6" />
-                </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold border border-primary/25 bg-primary/5 text-primary">
-                  Internal Validation (2024)
-                </span>
-              </div>
-
-              <div>
-                <span className="text-xs uppercase font-extrabold tracking-wider text-muted-foreground block mb-1">
-                  Baseline Model Training
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-                  Internal Ensemble (5-Fold CV)
-                </h3>
-              </div>
-
-              {/* Metrics Grid */}
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                {/* Metric: ROC-AUC */}
-                <div className="p-5 rounded-2xl border border-border xp-well space-y-1.5">
-                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-                    ROC-AUC Score
-                  </span>
-                  <div className="text-4xl sm:text-5xl font-black text-primary tracking-tight">
-                    0.89
-                  </div>
-                  <span className="text-[11px] font-medium text-muted-foreground block pt-1">
-                    Internal cross-validation discrimination capacity
-                  </span>
-                </div>
-
-                {/* Metric: Sensitivity */}
-                <div className="p-5 rounded-2xl border border-border xp-well space-y-1.5">
-                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-                    Sensitivity
-                  </span>
-                  <div className="text-4xl sm:text-5xl font-black text-primary tracking-tight">
-                    92.5%
-                  </div>
-                  <span className="text-[11px] font-medium text-muted-foreground block pt-1">
-                    True positive capture rate on internal test folds
-                  </span>
-                </div>
-              </div>
-
-              {/* Descriptive Callout */}
-              <div className="rounded-2xl border border-primary/20 bg-primary/5 dark:bg-primary/10 p-4 text-xs sm:text-sm text-muted-foreground flex items-start gap-3">
-                <CheckCircle2 className="size-4.5 text-primary shrink-0 mt-0.5" />
-                <p className="leading-relaxed">
-                  <strong className="text-foreground">Cohort Governance:</strong> Evaluated on the 2024 primary BRFSS cohort using 5-fold stratified cross-validation with strict leakage controls.
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-border/60 text-xs text-muted-foreground flex items-center justify-between">
-              <span>9-Model Stacking Ensemble</span>
-              <span className="font-semibold text-primary">5-Fold Stratified Split</span>
-            </div>
-          </motion.div>
-
-          {/* CARD 2: External Validation (2023 Data) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.55, delay: 0.22, ease: 'easeOut' }}
-                        className="rounded-3xl border border-primary/30 xp-panel p-7 sm:p-9 shadow-sm hover:border-primary/60 transition-all flex flex-col justify-between relative overflow-hidden group"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#ff7d96]/70" />
-
-            <div className="space-y-6">
-              <div className="flex items-center justify-between gap-3">
-                <div className="size-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-bold shadow-2xs group-hover:scale-105 transition-transform">
-                  <Target className="size-6" />
-                </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold border border-primary/30 bg-primary/10 text-primary flex items-center gap-1.5">
-                  <TrendingUp className="size-3.5" />
-                  External Validation (2023)
-                </span>
-              </div>
-
-              <div>
-                <span className="text-xs uppercase font-extrabold tracking-wider text-primary block mb-1">
-                  Unseen Population Generalization
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-                  External Cohort (LLCP2023)
-                </h3>
-              </div>
-
-              {/* Metrics Grid */}
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                {/* Metric: External ROC-AUC */}
-                <div className="p-5 rounded-2xl border border-primary/20 bg-primary/10 space-y-1.5">
-                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-                    ROC-AUC Score
-                  </span>
-                  <div className="text-4xl sm:text-5xl font-black text-primary tracking-tight">
-                    0.85
-                  </div>
-                  <span className="text-[11px] font-medium text-muted-foreground block pt-1">
-                    Robust discrimination on completely unseen held-out cohort
-                  </span>
-                </div>
-
-                {/* Metric: External Sensitivity */}
-                <div className="p-5 rounded-2xl border border-success/20 bg-success/10 space-y-1.5">
-                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block">
-                    Sensitivity
-                  </span>
-                  <div className="text-4xl sm:text-5xl font-black text-success tracking-tight">
-                    94.4%
-                  </div>
-                  <span className="text-[11px] font-medium text-muted-foreground block pt-1">
-                    373 of 395 actual cancer cases correctly captured
-                  </span>
-                </div>
-              </div>
-
-              {/* Secondary Metrics Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-3.5 rounded-xl border border-border xp-well flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold block">
-                      External Cohort Size
-                    </span>
-                    <span className="text-lg font-black text-foreground font-mono">433,323</span>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/15 text-primary">
-                    CDC LLCP
-                  </span>
-                </div>
-
-                <div className="p-3.5 rounded-xl border border-border xp-well flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold block">
-                      Confirmed Cases Caught
-                    </span>
-                    <span className="text-lg font-black text-success font-mono">373 / 395</span>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-success/15 text-success">
-                    94.4% Capture
-                  </span>
-                </div>
-              </div>
-
-              {/* Descriptive Callout */}
-              <div className="rounded-2xl border border-primary/25 bg-primary/10 p-4 text-xs sm:text-sm text-muted-foreground flex items-start gap-3">
-                <ShieldCheck className="size-4.5 text-primary shrink-0 mt-0.5" />
-                <p className="leading-relaxed">
-                  <strong className="text-foreground">Unseen Population Proof:</strong> Successfully identified 373 out of 395 confirmed cancer patients in the external 2023 dataset with zero data contamination.
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-border/60 text-xs text-muted-foreground flex items-center justify-between">
-              <span>CDC LLCP2023 Cohort</span>
-              <span className="font-semibold text-primary">Zero Data Contamination</span>
-            </div>
-          </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <article className="rounded-3xl border border-border xp-panel p-6 sm:p-8 space-y-4">
+            <h3 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">Held-out test, 2024</h3>
+            <p className="text-5xl font-black text-primary tracking-tight tabular-nums">{INTERNAL_TEST.rocAuc}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              ROC-AUC (95% CI {INTERNAL_TEST.rocAucCi[0]} to {INTERNAL_TEST.rocAucCi[1]}), where 0.5 is a coin toss and 1 is
+              perfect. {INTERNAL_TEST.n.toLocaleString('en-US')} people, {INTERNAL_TEST.cases} with lung cancer.
+            </p>
+          </article>
+          <article className="rounded-3xl border border-border xp-panel p-6 sm:p-8 space-y-4">
+            <h3 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">Different year, 2023</h3>
+            <p className="text-5xl font-black text-primary tracking-tight tabular-nums">{EXTERNAL_TEST.rocAuc}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              ROC-AUC on {EXTERNAL_TEST.n.toLocaleString('en-US')} records. The model flagged {EXTERNAL_TEST.casesFound} of{' '}
+              {EXTERNAL_TEST.cases} cases ({pct(EXTERNAL_TEST.sensitivity)}). We have not yet published how many people without
+              cancer were flagged at the same setting, so read that figure with care.
+            </p>
+          </article>
         </div>
 
-        {/* VISUAL CHARTS SECTION (Recharts ROC Curve + Comparison Bar Chart) */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="rounded-3xl border border-border xp-panel p-6 sm:p-8 shadow-xs space-y-8 mb-10"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-5">
-            <div>
-              <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-1">
-                <LineChartIcon className="size-4" />
-                <span>Empirical Verification</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-                Visualizing Model Discrimination &amp; Validation
-              </h3>
-            </div>
-            <div className="text-xs text-muted-foreground sm:text-right">
-              ROC-AUC &amp; Sensitivity Analysis
-            </div>
+        <div className="rounded-3xl border border-border xp-panel p-6 sm:p-8 space-y-5 mb-10">
+          <div className="space-y-1.5">
+            <h3 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">What each risk level catches</h3>
+            <p className="text-sm text-muted-foreground">Held-out 2024 test set. Catching more cases always means flagging more healthy people.</p>
           </div>
-
-          {/* Two-Column Grid for Recharts Charts */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Chart 1: ROC Curve */}
-            <div className="rounded-2xl border border-border/70 xp-well p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-foreground text-sm sm:text-base">
-                    Receiver Operating Characteristic (ROC Curve)
-                  </h4>
-                  <p className="text-xs text-muted-foreground">True Positive Rate vs. False Positive Rate</p>
-                </div>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
-                  AUC 0.89 / 0.85
-                </span>
-              </div>
-
-              <div className="h-64 w-full">
-                {isMounted ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={rocData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.9} />
-                      <XAxis
-                        dataKey="fpr"
-                        type="number"
-                        domain={[0, 1]}
-                        tick={{ fontSize: 11 }}
-                        tickFormatter={(v) => `${(v * 100).toFixed(0)}%`}
-                        label={{ value: 'False Positive Rate (1 - Specificity)', position: 'insideBottom', offset: -5, fontSize: 10 }}
-                      />
-                      <YAxis
-                        type="number"
-                        domain={[0, 1]}
-                        tick={{ fontSize: 11 }}
-                        tickFormatter={(v) => `${(v * 100).toFixed(0)}%`}
-                        label={{ value: 'True Positive Rate (Sensitivity)', angle: -90, position: 'insideLeft', offset: 15, fontSize: 10 }}
-                      />
-                      <Tooltip
-                        formatter={(val: unknown) => [
-                          typeof val === 'number' ? `${(val * 100).toFixed(1)}%` : String(val),
-                          '',
-                        ]}
-                        labelFormatter={(lbl) => `FPR: ${(Number(lbl) * 100).toFixed(0)}%`}
-                        contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '14px', border: '1px solid var(--border)', fontSize: '12px' }}
-                      />
-                      <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-                      <Line
-                        type="monotone"
-                        dataKey="internalTPR"
-                        name="Internal (AUC = 0.89)"
-                        stroke="#6b77ff"
-                        strokeWidth={2.5}
-                        dot={false}
-                        activeDot={{ r: 5 }}
-                        isAnimationActive={false}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="externalTPR"
-                        name="External (AUC = 0.85)"
-                        stroke="#ff7a95"
-                        strokeWidth={2.5}
-                        dot={false}
-                        activeDot={{ r: 5 }}
-                        isAnimationActive={false}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="baseline"
-                        name="Random Guess (AUC = 0.50)"
-                        stroke="#8b95c2"
-                        strokeWidth={1.5}
-                        strokeDasharray="4 4"
-                        dot={false}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="h-full w-full rounded-xl xp-well animate-pulse flex items-center justify-center text-xs text-muted-foreground">
-                    Loading ROC Curve...
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Chart 2: Sensitivity Bar Chart */}
-            <div className="rounded-2xl border border-border/70 xp-well p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-foreground text-sm sm:text-base">
-                    Sensitivity (True Positive Capture Rate)
-                  </h4>
-                  <p className="text-xs text-muted-foreground">Internal (2024 Data) vs. External (2023 Data)</p>
-                </div>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-success/10 text-success">
-                  94.4% High Sensitivity
-                </span>
-              </div>
-
-              <div className="h-64 w-full">
-                {isMounted ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={sensitivityComparisonData} margin={{ top: 15, right: 15, left: -10, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.9} />
-                      <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                      <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
-                      <Tooltip
-                        formatter={(val: unknown) => [
-                          typeof val === 'number' ? `${val}%` : String(val),
-                          'Sensitivity',
-                        ]}
-                        contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '14px', border: '1px solid var(--border)', fontSize: '12px' }}
-                      />
-                      <Bar isAnimationActive={false} dataKey="sensitivity" name="Sensitivity (%)" radius={[8, 8, 0, 0]} maxBarSize={90}>
-                        {sensitivityComparisonData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="h-full w-full rounded-xl xp-well animate-pulse flex items-center justify-center text-xs text-muted-foreground">
-                    Loading Sensitivity Chart...
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Visualizer 3: Clinical Confusion Matrix (CDC LLCP2023 External Cohort) */}
-            <div className="lg:col-span-2 rounded-2xl border border-border/70 xp-well p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
-                <div>
-                  <h4 className="font-bold text-foreground text-sm sm:text-base">
-                    External Validation Confusion Matrix (CDC LLCP2023 Cohort, n = 433,323)
-                  </h4>
-                  <p className="text-xs text-muted-foreground">
-                    Actual vs. Model Predicted Triage Outcome for Confirmed Cancer Cohort
-                  </p>
-                </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-success/15 text-success self-start sm:self-auto">
-                  94.4% True Positive Capture
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl border border-success/30 bg-success/10 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-success uppercase tracking-wider">
-                      True Positives (Caught)
-                    </span>
-                    <span className="text-2xl font-black text-success font-mono">
-                      373
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    High-risk patients correctly captured and referred for low-dose CT evaluation.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl border border-warning/30 bg-warning/10 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-warning uppercase tracking-wider">
-                      False Negatives (Missed)
-                    </span>
-                    <span className="text-2xl font-black text-warning font-mono">
-                      22
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Minimized to only 5.6% of cases, demonstrating stringent safety boundaries.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Performance by risk level">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="text-muted-foreground">
+                <tr className="border-b border-border">
+                  <th scope="col" className="py-3 pr-4 font-semibold">Result</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">People flagged</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">Cases caught (sensitivity)</th>
+                  <th scope="col" className="py-3 font-semibold">Healthy people not flagged (specificity)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {INTERNAL_TEST.gates.map((gate) => (
+                  <tr key={gate.name} className="border-b border-border/60 last:border-0 align-top">
+                    <th scope="row" className="py-4 pr-4 font-bold text-foreground">
+                      {gate.name}
+                      <span className="block font-normal text-muted-foreground">{gate.meaning}</span>
+                    </th>
+                    <td className="py-4 pr-4 tabular-nums text-foreground">{pct(gate.flagged)}</td>
+                    <td className="py-4 pr-4 tabular-nums text-foreground">
+                      {pct(gate.sensitivity)}
+                      <span className="block text-muted-foreground">
+                        {gate.casesFound} of {INTERNAL_TEST.cases}, 95% CI {pct(gate.sensitivityCi[0])} to {pct(gate.sensitivityCi[1])}
+                      </span>
+                    </td>
+                    <td className="py-4 tabular-nums text-foreground">{pct(gate.specificity)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          {/* Plain English Explanations Below Graphs (For Judges & Non-technical Reviewers) */}
-          <div className="p-5 rounded-2xl bg-primary/10 border border-primary/20 space-y-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            <div className="flex items-center gap-2 font-bold text-foreground">
-              <CheckCircle2 className="size-4 text-primary" />
-              <span>What does this mean in plain English?</span>
-            </div>
-            <p>
-              A score closer to 1.0 means the AI is highly accurate at separating high-risk from low-risk patients.
-              The ROC curve bows towards the top-left corner, which proves the model is highly accurate at distinguishing between high-risk and low-risk patients. The sensitivity of 94.4% means we successfully catch 94 out of 100 actual cancer cases, minimizing false negatives.
-            </p>
-          </div>
-        </motion.div>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            No case was rated Low Risk in this test, but {INTERNAL_TEST.cases} cases is a small number. A Low Risk result does
+            not rule out cancer. About half of the cases were rated Moderate, not High, which is why Moderate results also need
+            a clinician.
+          </p>
+        </div>
 
         {/* TASK 6: RESEARCH CONTEXT & BANGLADESH ROADMAP */}
         <motion.div
@@ -509,7 +126,7 @@ export function ModelPerformanceSection() {
             <li className="xp-stat xp-stat-text">
               <b>Research Core</b>
               <p>
-                The core fundamentals and architecture of Lungent were built during the extensive research work for the CancerDePulmo project. This established a validated, non-imaging tabular risk stratification pipeline.
+                The core fundamentals and architecture of Lungent were built during the extensive research work for the CancerDePulmo project. This established a non-imaging tabular risk stratification pipeline.
               </p>
             </li>
             <li className="xp-stat xp-stat-text">
@@ -546,15 +163,15 @@ export function ModelPerformanceSection() {
 
           <ul className="xp-stat-list max-w-none">
             <li className="xp-stat">
-              <b>94.4%</b>
+              <b>0 of 68</b>
               <p>
-                High Sensitivity: By prioritizing clinical sensitivity, the model safely captures over 94% of confirmed lung cancer cases, ensuring high-risk patients are fast-tracked while minimizing dangerous false negatives.
+                Cautious Low Risk boundary: no lung cancer case in the held-out test set was rated Low Risk. The trade-off is that about 4 in 10 people are asked to follow up.
               </p>
             </li>
             <li className="xp-stat xp-stat-text">
-              <b>5.6% Miss</b>
+              <b>22 of 395</b>
               <p>
-                Minimizing False Negatives: Because lung cancer is asymptomatic in early stages and early detection saves lives, we prioritize high recall over simple overall accuracy to prevent missed diagnoses.
+                Missed cases: in the separate 2023 survey, the model did not flag 22 of 395 cases. No screening tool catches everyone, so symptoms always need a doctor.
               </p>
             </li>
             <li className="xp-stat xp-stat-text">

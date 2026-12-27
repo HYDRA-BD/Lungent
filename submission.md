@@ -1,7 +1,7 @@
 # AI Builders Congress 2026 - Official Submission Document
 **Project Name:** Lungent  
-**Category:** Idea to Unicorn / Healthcare & Life Sciences AI  
-**Repository:** https://github.com/HYDRA-BD/LungCancer.NET  
+**Domain and challenge:** HealthSphere AI, Challenge 1.2 PredictRx (Idea to Unicorn)  
+**Repository:** https://github.com/HYDRA-BD/Lungent  
 **Live Production URL:** https://lungentaibc.vercel.app/  
 **Interactive Docs & Whitepaper:** https://lungentaibc.vercel.app/docs  
 **Live API Swagger Docs:** https://lungcancer-net.onrender.com/docs  
@@ -37,7 +37,7 @@ Lungent flips the screening funnel. Instead of relying on expensive imaging firs
 
 ### Submission Track / Domain
 - **Primary Domain:** Healthcare / Life Sciences / Clinical Decision Support
-- **Challenge Track:** Idea to Unicorn (AI Builders Congress 2026)
+- **Challenge:** 1.2 PredictRx (Idea to Unicorn, AI Builders Congress 2026)
 
 ---
 
@@ -55,7 +55,7 @@ Lungent flips the screening funnel. Instead of relying on expensive imaging firs
 1. Proprietary Stacked Gradient-Boosted Ensemble:
    - XGBoost, LightGBM, and CatBoost models trained across asymmetric class-weight regimes (Case-weighted SPW=60, Balanced SPW=30, Control SPW=1) to overcome severe disease prevalence imbalance (~0.085%).
 2. Calibrated Meta-Model:
-   - Logistic Regression meta-learner with Platt scaling producing well-calibrated posterior probabilities (ROC-AUC: 0.9537, Rule-Out NPV: 100%).
+   - Logistic Regression meta-learner with Platt scaling producing well-calibrated posterior probabilities (held-out ROC-AUC 0.9537; 0 of 68 cases rated Low Risk, sensitivity 95% CI 94.7%-100%, specificity 59.0%).
 3. Explainable AI (XAI):
    - Game-theoretic TreeSHAP feature attributions generating transparent, patient-specific risk and protective factor waterfall charts for clinical trust.
 ```
@@ -63,7 +63,7 @@ Lungent flips the screening funnel. Instead of relying on expensive imaging firs
 ### Responsible AI & Safety Framework
 ```text
 1. Equity-Aware Sensitivity Floor: Enforces a strict minimum sensitivity threshold of 85% across all racial, socio-economic, and rural demographic subgroups. Includes an access-aware cost multiplier (1.5x penalty on false negatives for marginalized patients).
-2. Transient In-Memory Processing: Zero patient health information (PHI) or biometrics are saved to disk or persistent databases. Patient inputs are held strictly in ephemeral RAM during inference.
+2. Transient In-Memory Processing: Assessment answers are processed in memory and not saved. For usage statistics the backend stores only a timestamp, age bracket, state, air-quality category, risk tier and equity-rule flag, with no name, contact or identifier.
 3. Transparency & Disclaimers: Every risk calculation is accompanied by patient-specific SHAP attributions, USPSTF guideline citations, and clear non-diagnostic clinical boundaries.
 4. PII Redaction & Cryptographic Audit: Tamper-evident session verification uses salted SHA-256 digital seals on all generated clinical PDF summaries; no plain-text patient identifiers are stored.
 ```
@@ -80,7 +80,9 @@ Source File: backend/mcp_server.py
 Description: Clinical decision support Model Context Protocol (MCP) server enabling hospital EHRs, autonomous clinical agents, and diagnostic workflows to query stratification models securely.
 ```
 
-### Registered MCP Tools (3 Tools):
+### Registered MCP Tools (7)
+The three core tools are described below. The others are `query_clinical_knowledge_graph`, `get_regional_aqi_exposure`, `audit_subgroup_equity_guard` and `query_deidentified_lakehouse_metrics`.
+
 ```json
 [
   {
@@ -132,7 +134,7 @@ Description: Clinical decision support Model Context Protocol (MCP) server enabl
 # SECTION 4: DEMO LINKS & CREDENTIALS
 
 ### Links
-- **GitHub Repository:** `https://github.com/HYDRA-BD/LungCancer.NET` (or `https://github.com/HYDRA-BD/Lungent`)
+- **GitHub Repository:** `https://github.com/HYDRA-BD/Lungent`
 - **Live Demo:** `https://lungentaibc.vercel.app/`
 - **Documentation & Whitepaper:** `https://lungentaibc.vercel.app/docs`
 - **FastAPI Swagger API Docs:** `https://lungcancer-net.onrender.com/docs`
@@ -140,11 +142,10 @@ Description: Clinical decision support Model Context Protocol (MCP) server enabl
 
 ### Test Credentials for Judges
 ```text
-Role: Clinician (Full Access: Risk intake, SHAP waterfall, RAG search, cryptographic PDF reports)
-Email: [CONFIGURED_IN_ENV: TEST_CLINICIAN_EMAIL]
-Password: [CONFIGURED_IN_ENV: TEST_CLINICIAN_PASSWORD]
+Role: AI Builders Congress (full access)
+Email and password: sent privately with the submission form. Never commit them here.
 
-Public Demo (No login required):
+Demo pages (free sign-up or the judge account required):
 - Direct AI Risk Assessment: https://lungentaibc.vercel.app/ai-assessment
 - Interactive Whitepaper & Guidelines: https://lungentaibc.vercel.app/docs
 ```

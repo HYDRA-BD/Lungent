@@ -176,7 +176,7 @@ const DIVE = [
   '60-70% of Bangladesh lung cancers are found at later stages.',
   'Early low-dose CT screening brings a\n5× higher survival rate.',
   'Powered by our research engine,\nCancerDePulmo.',
-  '94.4% sensitivity on 433,323\nunseen patients.',
+  'In 433,323 unseen survey records,\nit flagged 373 of 395 cancer cases.',
 ]
 
 /** Lines that surface and pass by while the camera travels into the bronchi. */
