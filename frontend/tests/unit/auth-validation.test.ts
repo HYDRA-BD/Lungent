@@ -49,10 +49,10 @@ describe('Authentication Zod Validation Schemas', () => {
       expect(result.success).toBe(true)
     })
 
-    it('accepts the 3 production access roles', () => {
+    it('accepts only General User at sign-up', () => {
       expect(registerSchema.safeParse({ ...validRegistration, role: 'General User' }).success).toBe(true)
-      expect(registerSchema.safeParse({ ...validRegistration, role: 'AI Builders Congress' }).success).toBe(true)
-      expect(registerSchema.safeParse({ ...validRegistration, role: 'Admin' }).success).toBe(true)
+      expect(registerSchema.safeParse({ ...validRegistration, role: 'AI Builders Congress' }).success).toBe(false)
+      expect(registerSchema.safeParse({ ...validRegistration, role: 'Admin' }).success).toBe(false)
     })
 
     it('rejects roles still in development (Clinician, Health Worker, Governance)', () => {

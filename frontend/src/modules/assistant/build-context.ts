@@ -61,7 +61,7 @@ export function buildResultContext({ form, prediction }: AssessmentFacts): Resul
 
   return {
     tier,
-    scorePercent: round(Math.min(1, Math.max(0, prediction.risk_score)) * 100),
+    scorePercent: round(Math.min(1, Math.max(0, prediction.risk_score)) * 100, 2),
     uncertain: Boolean(prediction.uncertainty_flag),
     factors,
     profile: {

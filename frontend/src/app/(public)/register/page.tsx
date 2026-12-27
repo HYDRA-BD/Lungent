@@ -11,7 +11,7 @@ import { FormField } from '@/components/forms/form-field'
 import { Input } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
-import { registerSchema, type RegisterInput, ACTIVE_ACCESS_ROLES } from '@/modules/authentication/validation'
+import { registerSchema, type RegisterInput } from '@/modules/authentication/validation'
 import { register } from '@/modules/authentication/service'
 import { ArrowRight, ShieldCheck, User, Mail, Lock, CheckCircle2, Eye, EyeOff } from 'lucide-react'
 import { useLanguage } from '@/i18n'
@@ -78,7 +78,7 @@ export default function RegisterPage() {
   return (
     <AuthLayout
       title="Create an Account"
-      subtitle="Join Lungent for clinical AI pre-screening, risk stratification, and RBAC workspace access."
+      subtitle="Join Lungent for AI pre-screening and risk awareness. Clinician and administrator access is set up by our team."
       badge="Secure Registration"
       footer={
         <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -124,28 +124,7 @@ export default function RegisterPage() {
           )}
         </AnimatePresence>
 
-        {/* Access Role Selection (Top of Form) */}
-        <FormField
-          label="Access Role"
-          required
-          error={errors.role?.message}
-        >
-          <div className="relative">
-            <select
-              disabled={isSubmitting}
-              className="w-full h-11 px-3.5 rounded-xl border border-input bg-background text-sm sm:text-base font-semibold text-foreground transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:border-primary cursor-pointer shadow-2xs"
-              {...formRegister('role')}
-            >
-              {ACTIVE_ACCESS_ROLES.map((r) => (
-                <option key={r} value={r} className="py-1.5 text-foreground bg-background">
-                  {r}
-                </option>
-              ))}
-            </select>
-          </div>
-        </FormField>
-
-        {/* 2. Full Name */}
+        {/* Full Name */}
         <FormField
           label="Full Name"
           required
@@ -161,7 +140,7 @@ export default function RegisterPage() {
           />
         </FormField>
 
-        {/* 3. Email Address */}
+        {/* Email Address */}
         <FormField
           label="Email Address"
           required

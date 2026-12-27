@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { register, login } from '@/modules/authentication/service'
 import { ACTIVE_ACCESS_ROLES } from '@/modules/authentication/validation'
-import { evaluateRouteAccess, canAccessDocs } from '@/lib/auth-roles'
+import { evaluateRouteAccess, canAccessDocs, trustedAppRole } from '@/lib/auth-roles'
 
 describe('Strict Role-Based Authentication & Manual Sign-In Verification', () => {
   it('exposes exactly 3 active access roles', () => {
@@ -32,25 +32,29 @@ describe('Strict Role-Based Authentication & Manual Sign-In Verification', () =>
       }
     })
 
-    it('requires administrator verification when registering as an Admin', async () => {
-      const email = `newadmin-${Date.now()}@example.com`
+    it.each(['Admin', 'AI Builders Congress', 'Clinician'])('refuses self-service registration as %s', async (role) => {
       const res = await register({
-        fullName: 'Pending Admin',
-        email,
+        fullName: 'Role Seeker',
+        email: `seeker-${Date.now()}@example.com`,
         password: 'Password123!',
         confirmPassword: 'Password123!',
-        role: 'Admin',
+        role: role as 'General User',
         preferredLanguage: 'en',
         acceptTerms: true,
       })
+      expect(res.success).toBe(false)
+    })
+  })
 
-      expect(res.success).toBe(true)
-      if (res.success) {
-        expect(res.message).toBe('Registration successful. An administrator must verify your account before you can log in.')
-        expect(res.data.role).toBe('Admin')
-        expect(res.data.autoLogin).toBe(false)
-        expect(res.data.requiresApproval).toBe(true)
-      }
+  describe('Trusted role source', () => {
+    it('ignores a role the account owner wrote into user_metadata', () => {
+      const user = { app_metadata: { provider: 'email' }, user_metadata: { role: 'Admin' } }
+      expect(trustedAppRole(user)).toBe('General User')
+    })
+
+    it('uses the role set by the service role in app_metadata', () => {
+      expect(trustedAppRole({ app_metadata: { role: 'Admin' } })).toBe('Admin')
+      expect(trustedAppRole({ app_metadata: null })).toBe('General User')
     })
   })
 
@@ -154,7 +158,7 @@ describe('Strict Role-Based Authentication & Manual Sign-In Verification', () =>
     it('authenticates pre-seeded hackathon judge account aibuilderscongress@aibc.com', async () => {
       const loginRes = await login({
         email: 'aibuilderscongress@aibc.com',
-        password: '!A1i9n7k1',
+        password: 'any-demo-password',
         role: 'AI Builders Congress',
       })
 

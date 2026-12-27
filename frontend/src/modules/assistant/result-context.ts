@@ -6,6 +6,7 @@
 // rebuilds the sentences itself, so nothing typed by a client reaches the
 // model as an instruction.
 import { z } from 'zod'
+import { formatProbability, formatRisk } from '@/lib/risk-display'
 
 export const TIERS = ['RULE-OUT', 'REVIEW', 'REFER'] as const
 export type Tier = (typeof TIERS)[number]
@@ -56,7 +57,7 @@ export function describeResult(c: ResultContext): string {
   const advice = TIER_ADVICE[c.tier]
   const p = c.profile
   const lines = [
-    `Result shown to the person: ${advice.name} (${c.tier}), estimated pulmonary risk score ${c.scorePercent.toFixed(1)}%.`,
+    `Result shown to the person: ${advice.name} (${c.tier}), model estimate ${formatRisk(c.scorePercent / 100)} people with similar answers (${formatProbability(c.scorePercent / 100)}).`,
     `The app's own next step for this result: ${advice.next}`,
     c.uncertain ? 'The models disagreed more than usual on this person, so clinical review is strongly recommended.' : null,
     `About the person: age ${p.ageBand}, ${p.sex}, BMI ${p.bmi.toFixed(1)}.`,

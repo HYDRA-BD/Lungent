@@ -12,7 +12,7 @@ import { createClient } from '@/lib/supabase/client'
 import { logout } from '@/modules/authentication/service'
 import {
   type AppRole,
-  normalizeAppRole,
+  normalizeAppRole, trustedAppRole,
   canAccessDocs,
   canSeePortalsDropdown,
   getAllowedPortalLinks,
@@ -90,7 +90,7 @@ export function Header() {
         if (!mounted) return
         if (session?.user) {
           setIsAuthenticated(true)
-          setUserRole(normalizeAppRole(session.user.user_metadata?.role))
+          setUserRole(trustedAppRole(session.user))
         } else {
           syncFromCookies()
         }
@@ -111,7 +111,7 @@ export function Header() {
         }
       } else if (session?.user) {
         setIsAuthenticated(true)
-        setUserRole(normalizeAppRole(session.user.user_metadata?.role))
+        setUserRole(trustedAppRole(session.user))
       }
     })
 
@@ -136,7 +136,7 @@ export function Header() {
       supabase.auth.getSession().then(({ data: { session } }) => {
         if (session?.user) {
           setIsAuthenticated(true)
-          setUserRole(normalizeAppRole(session.user.user_metadata?.role))
+          setUserRole(trustedAppRole(session.user))
         } else {
           setIsAuthenticated(false)
           setUserRole(null)
