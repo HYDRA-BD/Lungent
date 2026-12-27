@@ -2,6 +2,9 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { AIAssessmentClient } from './ai-assessment-client'
 
+// Sharing a result runs the model again on the server, which can be slow to wake.
+export const maxDuration = 60
+
 export const metadata: Metadata = {
   title: 'AI Risk Assessment | Lungent',
   description: 'Clinical AI-powered lung cancer risk stratification using our research-grade 9-model ensemble.',

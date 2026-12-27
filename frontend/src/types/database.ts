@@ -7252,6 +7252,50 @@ export interface Database {
         }
         Relationships: []
       }
+      review_cases: {
+        Row: {
+          id: string
+          reference: string
+          owner_id: string
+          synthetic: boolean
+          consented_at: string
+          consent_version: string
+          snapshot: Json
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          reference: string
+          owner_id: string
+          synthetic?: boolean
+          consented_at: string
+          consent_version: string
+          snapshot: Json
+          created_at?: string
+        }
+        Update: Record<string, never>
+        Relationships: []
+      }
+      review_case_decisions: {
+        Row: {
+          id: string
+          case_id: string
+          reviewer_id: string
+          reviewer_role: string
+          decision: Json
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          case_id: string
+          reviewer_id: string
+          reviewer_role: string
+          decision: Json
+          created_at?: string
+        }
+        Update: Record<string, never>
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: {

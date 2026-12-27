@@ -12,10 +12,11 @@ The **PredictRx** challenge focuses on *avoided complications and medication har
 Lungent directly addresses this through **upstream non-imaging risk triage**:
 - **Avoiding late-stage complications & treatment harm:** Detecting high-risk patients before symptomatic Stage III–IV presentation enables timely LDCT screening and curative-intent intervention, avoiding aggressive late-line chemotherapy/immunotherapy toxicities and severe cancer complications.
 - **Reducing unnecessary invasive workups:** Safely clearing low-risk individuals (`59.0%` of the held-out cohort with `0` missed cases) prevents avoidable radiation exposure, biopsies, and downstream procedural harm.
+- **Checking for medication harm when someone stops smoking:** Stopping smoking can raise the level of some medicines, such as clozapine and theophylline. The clinician review flags these from a fixed, sourced table and will not save until the alerts are acknowledged. It gives no dose advice. Its effect on patient outcomes has not been measured, and a pharmacist has not yet reviewed the table.
 - **Required clinical workflow:**
   1. **Risk Result:** Calibrated 3-tier classification (**Low Risk** / `RULE-OUT`, **Moderate Risk** / `REVIEW`, **High Risk** / `REFER`).
   2. **Supporting Indicators:** Per-patient **Tree-SHAP** feature attribution showing exact risk-increasing and risk-decreasing drivers (age, pack-years, 5-year AQI/PM2.5, respiratory/chronic comorbidities, BMI, healthcare access).
-  3. **Clinician Action:** Evidence-grounded **USPSTF 2021 / NCCN** recommendations, downloadable SHA-256-sealed PDF summary report, and a **privacy-preserving RAG assistant** to clarify results and next steps.
+  3. **Clinician Action:** Evidence-grounded **USPSTF 2021 / NCCN** recommendations, downloadable SHA-256-sealed PDF summary report, and a **privacy-preserving RAG assistant** to clarify results and next steps. At `/clinical/cases` the clinician accepts or changes the risk level, chooses next steps, and the decision is saved with the time, role and medicine table version.
 
 ---
 
@@ -79,7 +80,7 @@ Most estimates are far below 1%, so a bare percentage is easy to misread. The ap
 ## 4. Privacy, Security & Regulatory Pathway
 
 ### 4.1 Privacy & Security by Construction
-- **Transient inference:** Patient risk inputs are processed ephemerally in memory; core `/api/predict` and `/api/analyze/public` endpoints do not persist biometric records to disk.
+- **Transient inference:** Patient risk inputs are processed ephemerally in memory; core `/api/predict` and `/api/analyze/public` endpoints do not persist biometric records to disk. If a signed-in person agrees to share a result with a clinician, that result, the answers behind it and the clinician's decision are saved, without name, contact details or state. The person can withdraw it until it has been reviewed.
 - **De-identified AI Assistant Context:** `buildResultContext` (`frontend/src/modules/assistant/build-context.ts`) strictly strips PII (no name, email, DOB, phone, or state), converts exact age into 5-year bands (`ageBand`), and validates the payload with Zod before calling the LLM/RAG layer.
 - **Access Control & Auditability:** Role-Based Access Control (RBAC) via Supabase Auth, cryptographic SHA-256 seals on generated PDF reports, per-IP API rate limiting (`60 req/min` inference, `20 req/min` PDF report).
 

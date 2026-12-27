@@ -283,7 +283,7 @@ export function ClinicianDemoClient() {
 
               <div className="pt-2">
                 <Link
-                  href="/clinical"
+                  href="/clinical/cases"
                   className={buttonVariants({
                     variant: 'default',
                     size: 'sm',
@@ -292,7 +292,7 @@ export function ClinicianDemoClient() {
                 >
                   <span className="flex items-center gap-1.5">
                     <Stethoscope className="size-3.5" />
-                    <span>Open Full Clinical Workspace</span>
+                    <span>Review and decide on a case</span>
                   </span>
                   <ArrowRight className="size-3.5" />
                 </Link>
