@@ -19,6 +19,7 @@
 <br/>
 
 **[🚀 Overview](#-overview)** &nbsp;·&nbsp;
+**[📊 Validation & Economics](docs/CLINICAL_VALIDATION_AND_ECONOMICS.md)** &nbsp;·&nbsp;
 **[🧠 The AI Model](#-the-ai-model-high-level)** &nbsp;·&nbsp;
 **[🌐 Ecosystem Portals](#-ecosystem-portals)** &nbsp;·&nbsp;
 **[🎨 UI/UX & Animation](#-uiux--animation)** &nbsp;·&nbsp;
@@ -50,8 +51,17 @@ Lungent is powered by a proprietary, research-grade machine learning pipeline tr
   - 🔍 **REVIEW** (Borderline Risk) - Shared clinical decision-making and heightened surveillance.
   - 🛡️ **RULE-OUT** (Low Risk) - High negative predictive value (NPV) surveillance and preventative lifestyle counseling.
 - **Clinical RAG Integration:** Semantically searches the official USPSTF 2021 Lung Cancer Screening recommendations via ChromaDB to provide evidence-based justification for every clinical recommendation.
+- **Clinical Workflow (`PredictRx`):** `Risk Result (Low / Moderate / High Risk)` → `Supporting Indicators (Tree-SHAP)` → `Clinician Action (LDCT referral, SHA-256 PDF report & RAG assistant)` — helping avoid late-stage complications, unnecessary invasive procedures, and late-line treatment/medication harm.
 
-*(Deep technical architecture, feature engineering, and proprietary model weights are kept confidential).*
+### Key Verified Validation Highlights
+| Metric | Value | Source |
+|---|---|---|
+| **Held-Out Internal Test** (`n = 80,121`) | ROC-AUC **0.9537**, Brier **0.000837**, Slope **0.977**, **0** missed in Low Risk (`NPV = 100.0%`) | [`backend/artifacts/meta_metrics.json`](backend/artifacts/meta_metrics.json) |
+| **External Cohort** (`LLCP2023`, `n = 433,323`) | ROC-AUC **0.85**, Sensitivity **94.4%** (`373 / 395` cases caught) | Platform Model Performance |
+| **Equity & Safety Policy** | **17** eligible demographic subgroups under `subgroup_floor`; **29.6%** cost-optimal loss reduction vs. no screening | [`backend/artifacts/policy.json`](backend/artifacts/policy.json) |
+| **Compute Footprint** | **1 vCPU · 512 MB RAM · 0 GPU / VRAM** | [`backend/requirements-cloud.txt`](backend/requirements-cloud.txt) |
+
+> **Full Evidence Package:** See **[docs/CLINICAL_VALIDATION_AND_ECONOMICS.md](docs/CLINICAL_VALIDATION_AND_ECONOMICS.md)** for full sensitivity/specificity/calibration tables, raw probability vs. UI display index scaling, drift monitoring, privacy/regulatory pathway (DGDA / FDA), and illustrative USD 100M unit-economics scenarios.
 
 ---
 
