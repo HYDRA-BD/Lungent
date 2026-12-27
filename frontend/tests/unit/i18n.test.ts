@@ -4,15 +4,15 @@ import { bn } from '@/i18n/translations/bn'
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE, isSupportedLocale } from '@/i18n/config'
 
 describe('Internationalization (i18n) Framework', () => {
-  it('supports English (en) and Bangla (bn) locales', () => {
-    expect(SUPPORTED_LOCALES).toEqual(['en', 'bn'])
+  it('offers English only until Bangla content has been reviewed', () => {
+    expect(SUPPORTED_LOCALES).toEqual(['en'])
     expect(DEFAULT_LOCALE).toBe('en')
     expect(isSupportedLocale('en')).toBe(true)
-    expect(isSupportedLocale('bn')).toBe(true)
+    expect(isSupportedLocale('bn')).toBe(false)
     expect(isSupportedLocale('fr')).toBe(false)
   })
 
-  it('contains complete top-level sections in both English and Bangla', () => {
+  it('contains every top-level section, including for a saved Bangla preference', () => {
     const requiredSections = [
       'nav',
       'common',
@@ -49,12 +49,12 @@ describe('Internationalization (i18n) Framework', () => {
     }
   })
 
-  it('contains explicit non-diagnostic medical disclaimers in both languages', () => {
+  it('shows the non-diagnostic and emergency notices, including for a saved Bangla preference', () => {
     expect(en.common.clinicalNoticeBody).toMatch(/does not provide medical diagnosis/i)
-    expect(bn.common.clinicalNoticeBody).toMatch(/রোগ নির্ণয়/i)
+    expect(bn.common.clinicalNoticeBody).toBe(en.common.clinicalNoticeBody)
 
     expect(en.common.emergencyNotice).toMatch(/emergency/i)
-    expect(bn.common.emergencyNotice).toMatch(/জরুরি/i)
+    expect(bn.common.emergencyNotice).toBe(en.common.emergencyNotice)
   })
 
   it('provides verified communication channels without fake details in both languages', () => {

@@ -197,6 +197,27 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
+### Run the checks
+
+GitHub Actions runs these on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). They need no database or API key, and the tests make no network calls.
+
+```bash
+# Frontend
+cd frontend
+pnpm typecheck
+pnpm lint:ci
+pnpm test
+pnpm build
+
+# Backend API (needs uv)
+cd ../backend
+uv run --no-project --with-requirements requirements-test.txt pytest test_api.py
+```
+
+These tests check behaviour, limits and access rules. They do not measure model accuracy.
+
+---
+
 ## 🔗 Live Deployments
 
 - **Web Application:** [https://lungentaibc.vercel.app/](https://lungentaibc.vercel.app/)
